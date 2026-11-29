@@ -157,7 +157,7 @@ const url = `https://yisraelfrenkel.com/orhaisha/${slug}${firstClass ? '/first-c
   {testimonials.map((t) => (
     <figure class="voice">
       <blockquote>{t.text.map((p) => <p>{p}</p>)}</blockquote>
-      <figcaption><strong>{t.name}</strong>{t.from && <> · {t.from}</>}</figcaption>
+      <figcaption><strong>{t.name}</strong>{t.from && <> · {t.from}</>}{t.role && <span class="role">{t.role}</span>}</figcaption>
     </figure>
   ))}
   {testimonials.length < 2 && <figure><mark class="blank">A testimonial from a young woman</mark></figure>}

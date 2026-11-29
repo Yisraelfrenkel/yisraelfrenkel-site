@@ -69,10 +69,11 @@ export const circles = [
 // Testimonials shown on every circle page ("In their words."), Malka first, then by strength of the message (the Rav, 2026-11-26).
 // They come from the testimonial page (yisraelfrenkel.com/orhaisha/testimonial), saved in the
 // Google Sheet "Testimonials - The Love You're Meant to Build". Only add one whose
-// "OK to quote her words" column says Yes. `name` is what she asked to be shown.
+// "OK to quote her words" column says Yes. `name` is what she asked to be shown; optional `role` is a line under it (her title).
 export const testimonials = [
   {
     name: 'Malka Bergstein',
+    role: 'Principal of Ichud Girls High School · Founder of Student Success Services · Bridal coach', // from her LinkedIn, the Rav asked 2026-11-29
     text: [
       'Rabbi Frenkel is an exceptionally gifted and engaging lecturer with a profound understanding of the human soul and the complexities of relationships.',
       'What makes his classes so unique is his ability to bridge tremendous depth with practical, everyday application. He courageously addresses existential questions, emotional realities, and relational struggles that are often left unspoken, approaching them with remarkable sensitivity, wisdom, and authenticity.',
