@@ -1,0 +1,144 @@
+---
+// The Rav's page for seminaries: /orhaisha/seminaries
+// Only his course: no hosts, no circles, no price. The Rav sends the link himself (noindex).
+// Same design as the America pages (circle.css); testimonials come from src/data/circles.js, all of them.
+import { testimonials } from '../../data/circles.js';
+const wa = 'https://wa.me/972587613153?text=' + encodeURIComponent("Hello Rav Frenkel, I saw the page for The Love You're Meant to Build and I'd like to talk about bringing it to our seminary.");
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A six-class Torah course on marriage for seminary students, taught by Rav Yisrael Frenkel.">
+  <meta name="robots" content="noindex">
+  <title>The Love You're Meant to Build, for Seminaries — Rav Yisrael Frenkel</title>
+  <meta property="og:title" content="The Love You're Meant to Build · For Seminaries">
+  <meta property="og:description" content="A six-class Torah course on marriage for seminary students, taught by Rav Yisrael Frenkel.">
+  <meta property="og:image" content="https://yisraelfrenkel.com/orhaisha/assets/ketubah-floral.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/orhaisha/styles.css">
+  <link rel="stylesheet" href="/orhaisha/circle.css">
+  <style>
+    /* two parts to the evening here (no circle), so the questions end the bar */
+    .evening-bar .seg-q{border-radius:14px 999px 999px 14px}
+    .e-sum{--dot:#a6822e}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap nav">
+  <a class="wordmark" href="https://yisraelfrenkel.com" aria-label="Yisrael Frenkel home"><img src="/orhaisha/assets/yisrael-frenkel-wordmark.png" alt="Yisrael Frenkel"></a>
+  <nav class="desktop-nav" aria-label="Main navigation"><a href="#why-seminary">Why seminary</a><a href="#classes">The classes</a><a href="#testimonials">Testimonials</a><a href="#how">How it works</a><a href="#questions">Questions</a></nav>
+  <a class="btn small nav-cta" href="#contact">Contact</a>
+</div></header>
+
+<main id="main">
+<section class="hero"><div class="hero-glow"></div><div class="wrap hero-grid">
+  <div class="hero-copy">
+    <p class="kicker"><span lang="he" dir="rtl">אור האשה</span> · Or HaIsha · A course for seminaries</p>
+    <h1>The Love You're <em>Meant to Build</em></h1>
+    <p class="tagline">Six classes on marriage, from the Torah, for the year before shidduchim.</p>
+    <p class="lead">Rav Yisrael Frenkel teaches seminary students what the Torah says about marriage: what a woman needs from her husband, what she brings to him, and how to recognize the right one before she says yes.</p>
+    <div class="actions">
+      <a class="btn" href="#contact">Bring the course to your seminary</a>
+      <a class="btn ghost" href="#classes">See the six classes</a>
+    </div>
+    <div class="week" aria-label="How each class works">
+      <div class="week-step">
+        <span class="week-photo"><img src="/orhaisha/assets/rav-avatar.jpg" alt="" /></span>
+        <span class="week-text"><small>In your seminary, or on Zoom</small><strong>The class, with Rav Yisrael Frenkel</strong></span>
+      </div>
+      <div class="week-step">
+        <span class="week-photo"><span class="photo-dot" aria-hidden="true">?</span></span>
+        <span class="week-text"><small>Right after</small><strong>Your students' questions, answered live</strong></span>
+      </div>
+      <p class="week-why">Taught from the ketubah, the words of kiddushin and the halachos of marriage.</p>
+    </div>
+  </div>
+  <figure class="hero-video"><video src="/orhaisha/assets/preview-seminaries.mp4" poster="/orhaisha/assets/preview-poster-rav.jpg" controls playsinline preload="metadata" aria-label="A short preview of the course"></video><figcaption>A taste of the course, from the first three classes</figcaption></figure>
+</div></section>
+
+<section class="opener"><div class="wrap">
+  <div class="opener-facts" aria-label="The course at a glance">
+    <div class="fact"><span class="fig">6</span><div><strong>classes</strong><span class="note">one a week, or around your calendar</span></div></div>
+    <div class="fact"><span class="fig">75</span><div><strong>minutes each</strong><span class="note">an hour of teaching, then questions</span></div></div>
+    <div class="fact"><span class="fig">2</span><div><strong>ways to teach it</strong><span class="note">in person in Yerushalayim, or on Zoom anywhere</span></div></div>
+  </div>
+  <figure class="opener-quote">
+    <img src="/orhaisha/assets/yisrael-why-smiling.jpg" alt="Rav Yisrael Frenkel" loading="lazy">
+    <blockquote><p>For <em>more than twenty years</em> I have sat with couples, and with young men and women. These six classes are what I want every young woman to have before she chooses: the clarity to make the right choice, and to be spared the pain I have seen.</p></blockquote>
+    <figcaption>Rav Yisrael Frenkel</figcaption>
+  </figure>
+</div></section>
+
+<section class="recognition"><div class="wrap narrow"><p class="kicker gold">The whole purpose of the ketubah</p><h2>A good wife is built on <em>what she is given.</em></h2>
+  <p>Women are encouraged to be good wives: to be kind and giving, to build their husband, to make a home. All of this is true.</p>
+  <p>And her ability to do it completely depends on receiving from her husband what she needs and deserves in a marriage. That is the entire purpose of the ketubah.</p>
+  <p>It is very hard to bring that to life until you understand what the ketubah is teaching you. With that understanding, you are empowered to build a beautiful marriage.</p>
+  <p class="pull-line">A young woman who knows what she deserves will never again confuse being wanted with being used.</p>
+</div></section>
+
+<section class="for" id="why-seminary"><div class="wrap for-grid"><div><p class="kicker">Why in seminary</p><h2>The year before she starts dating.</h2></div><ul>
+  <li>For most young women, seminary is the last year of learning before shidduchim begin. What they hear now is what they bring to their first date.</li>
+  <li>Kallah classes come later and teach halacha. This course comes before, and teaches what to look for before saying yes to anyone.</li>
+  <li>Students finally ask the questions they carry and rarely ask: about dating, about men, and about marriage.</li>
+  <li>Everything is rooted in the ketubah, the words of kiddushin and the halachos of marriage.</li>
+</ul></div></section>
+
+<section class="classes" id="classes"><div class="wrap"><div class="centered intro"><h2>Six classes. One whole picture.</h2></div>
+  <div class="class-list">
+    <details open><summary><span class="class-no">01</span><span><small>Knowing yourself</small><strong>What You Deserve</strong><i>“What am I even looking for?”</i></span></summary><ul><li>Listen to yourself: what you most need to feel from him. The ketubah, read out loud, promise by promise.</li><li>“You are mine” means “you are my responsibility.” Why the Torah puts that first.</li><li>Safety does not start with a husband. It started in your father's house, and it is not weakness.</li><li>What this tells you about men: a man becomes himself by providing, protecting, giving and loving. Your needs are what he was made for.</li></ul></details>
+    <details><summary><span class="class-no">02</span><span><small>What you bring</small><strong>Why You Deserve It</strong><i>“Why should he do all that for me?”</i></span></summary><ul><li>The myths of marriage, and the truth: it is meant to be the most fulfilling thing a person does.</li><li>What you bring: the incredible value you bring to your husband. Your words, your respect, your beauty, your loyalty.</li><li>A woman stepping into her full self: giving from fullness, not sacrifice.</li><li>Sod HaYichud: whatever you need, he needs, inverted. Two halves, built for each other.</li></ul></details>
+    <details><summary><span class="class-no">03</span><span><small>Intimacy</small><strong>The Expression of Oneness, Safety, and Love</strong><i>“How do I know his desire is safe?”</i></span></summary><ul><li>What physical intimacy is in a marriage: the expression of the oneness everything else is building toward.</li><li>The two faces of a man's desire in this world, and what the wrong one does to a woman who meets it.</li><li>The healing: the only things that belong in intimacy are the things that make you safe. Anything else has no place.</li><li>What to put on the table before engagement, touch during dating, and why attraction is a condition of marriage.</li></ul></details>
+    <details><summary><span class="class-no">04</span><span><small>Dynamics</small><strong>What Makes or Breaks a Marriage</strong><i>“What actually destroys a marriage, and what repairs it?”</i></span></summary><ul><li>The Torah is a goal, not a test: you grow toward it, and every question is welcome.</li><li>“Do we have the same hashkafa?” A good marriage is not built on agreeing. It is built on how you disagree. Elu v'elu.</li><li>Respect, no war, then deciding together. Opinions are not needs, and your needs never disappear because of someone's opinion.</li><li>When he hurts you: from “No I didn't” to “I'm so sorry I hurt you,” and how a hurt can bring you closer.</li><li>What breaks the feeling of safety: her bashing, his anger, the silent treatment, and what to say instead.</li></ul></details>
+    <details><summary><span class="class-no">05</span><span><small>Dating</small><strong>Dating Is Building</strong><i>“What is dating actually for?”</i></span></summary><ul><li>Dating is not crossing men off a list. It is building a relationship, and watching whether it can grow into a marriage.</li><li>Before you meet: a résumé that shows who you really are, and checking him out once you have met him.</li><li>Let him show up, and show up yourself: on every date, a small version of the husband and wife you will be.</li><li>When something isn’t building: a red flag is a conversation. The same words every time, and how his answer tells you who he is.</li></ul></details>
+    <details><summary><span class="class-no">06</span><span><small>Deciding</small><strong>Before You Say Yes</strong><i>“Is this a yes, or is it fear talking?”</i></span></summary><ul><li>The deeper things to understand as you get closer: his past, his middos, and how he relates to his own desire.</li><li>The few real reasons to walk away, and why almost everything else is something to put on the table.</li><li>Settling, or too picky? Deciding without fear, and why not to rush.</li><li>Letting go, and being let go: ending it with kavod, and getting back up when the answer is no.</li></ul></details>
+  </div>
+</div></section>
+
+<section class="voices" id="testimonials"><div class="wrap"><div class="centered intro"><p class="kicker">Testimonials</p><h2>In their words.</h2></div><div class="voices-grid">
+  {testimonials.map((t) => (
+    <figure class="voice">
+      <blockquote>{t.text.map((p) => <p>{p}</p>)}</blockquote>
+      <figcaption><strong>{t.name}</strong>{t.from && <> · {t.from}</>}{t.role && <span class="role">{t.role}</span>}</figcaption>
+    </figure>
+  ))}
+</div></div></section>
+
+<section class="how evening" id="how"><div class="wrap"><div class="centered intro"><p class="kicker">How a class works</p><h2>Teaching, then <em>their questions.</em></h2></div>
+  <div class="evening-line">
+    <div class="evening-bar" role="img" aria-label="One class: sixty minutes of teaching, then fifteen minutes of questions">
+      <span class="seg seg-class" style="flex:60"><b>60</b> min</span><span class="seg seg-q" style="flex:15"><b>15</b></span>
+    </div>
+  </div>
+  <div class="evening-grid">
+    <article class="e-class"><p class="mins">60 minutes</p><h3>The class</h3><p>Rav Frenkel teaches each class himself, in your seminary or live on Zoom. One class a week, six weeks, or arranged around your calendar.</p></article>
+    <article class="e-q"><p class="mins">15 minutes</p><h3>Their questions</h3><p>Students ask what they have been carrying, live. Questions can also be written down without a name.</p></article>
+    <article class="e-circle e-sum"><p class="mins">After each class</p><h3>A written summary</h3><p>A summary of every class, so your students keep what they learned. Staff are welcome to sit in on any class.</p></article>
+  </div>
+</div></section>
+
+<section class="video" id="video"><div class="wrap centered"><p class="kicker">See it for yourself</p><h2>Watch the first class</h2><p class="section-lead">The first class as Rav Frenkel taught it to young women in Yerushalayim.</p>
+  <div class="video-frame" data-youtube-id="OxV5wRI_ENo"><div class="video-poster"><img src="/orhaisha/assets/flyer.png" alt="The Love You're Meant to Build course flyer"><div class="video-shade"></div><div class="play" aria-hidden="true"></div></div></div>
+  <div class="handout"><p>Everything he promises in the first class is written down, for students to take with them.</p><a class="btn ghost" href="/orhaisha/assets/What-He-Promises-You.pdf" download>Download the handout · What He Promises You</a></div>
+</div></section>
+
+<section class="why"><div class="wrap why-grid"><figure class="why-photo"><img src="/orhaisha/assets/yisrael-why-smiling.jpg" alt="Rav Yisrael Frenkel, smiling"></figure><div><p class="kicker">Why I teach this</p><h2>The Torah teaches it in detail.</h2><p class="why-lead">For more than twenty years I have sat with couples, with chassanim, and with women carrying the pain of marriages that didn't work.</p><blockquote class="why-pull"><span>Not bad people. Not bad marriages.</span> Two people who were never shown how a husband and a wife actually fit together.</blockquote><p class="why-body">Most of what goes wrong was visible before the engagement. Not because anyone was hiding it, but because the young woman had never been taught what she was looking at, <em>or that she was allowed to need anything at all.</em></p><p class="why-body why-torah">It is in <span class="why-mark">the ketubah</span>, in <span class="why-mark">the words of kiddushin</span>, and in <span class="why-mark">halachos</span> that many chassanim and kallos never learn. <strong>I teach it to young women because it is theirs.</strong></p><p class="signature">— Rav Yisrael Frenkel</p><a class="text-link" href="https://yisraelfrenkel.com/about">About Rav Frenkel →</a></div></div></section>
+
+<section class="faq" id="questions"><div class="wrap narrow"><div class="centered"><p class="kicker">Questions</p><h2>Before you decide</h2></div><div class="faq-list">
+  <details><summary>Is it suitable for seminary students?</summary><p>It is taught from the ketubah, the words of kiddushin and the halachos of marriage. Staff are welcome to sit in on any class, and Rav Frenkel is glad to go through the material with you beforehand.</p></details>
+  <details><summary>How is intimacy taught?</summary><p>One class speaks about intimacy in marriage, as the Torah teaches it: the expression of oneness, safety and love between a husband and wife. You are welcome to review it with Rav Frenkel before it is taught.</p></details>
+  <details><summary>Is this a kallah class?</summary><p>No. A kallah class comes later and teaches halacha. This course comes before, and teaches what a young woman needs to know before she says yes to anyone.</p></details>
+  <details><summary>Is anything personal asked of the students?</summary><p>Nothing. No one is ever asked to share anything. Much of the course they will simply hear, and recognize.</p></details>
+  <details><summary>Can it fit our schedule?</summary><p>Yes. Six weekly classes is the usual pattern, and the classes can be arranged around your seminary's calendar, in person or on Zoom.</p></details>
+</div></div></section>
+
+<section class="closing" id="contact"><div class="wrap centered"><p class="kicker">For seminaries</p><h2>Bring the course to your students.</h2><a class="btn light" href={wa} target="_blank" rel="noopener">Message Rav Frenkel on WhatsApp</a><p class="contact-line">Or write to <a href="mailto:Yisrael@YisraelFrenkel.com">Yisrael@YisraelFrenkel.com</a> · <a href="tel:+972587613153">+972-58-761-3153</a></p></div></section>
+</main>
+
+<footer><div class="wrap footer-grid"><div><img src="/orhaisha/assets/yisrael-frenkel-wordmark.png" alt="Yisrael Frenkel"><p>© 2026 Yisrael Frenkel<br>The Love You're Meant to Build</p></div><nav><a href="https://yisraelfrenkel.com">YisraelFrenkel.com</a><a href="https://yisraelfrenkel.com/about">About</a><a href="mailto:Yisrael@YisraelFrenkel.com">Email</a><a href="tel:+972587613153">+972-58-761-3153</a></nav><p class="credit">Rav Yisrael Frenkel · Yerushalayim</p></div></footer>
+<script is:inline src="/orhaisha/script.js"></script>
+</body></html>
