@@ -109,7 +109,7 @@
     html[dir="rtl"] .confirm.compact { padding: 14px 18px 14px 14px; }
     .confirm.compact .when { grid-area: when; font-size: 20px; } .confirm.compact #modeBox { grid-area: mode; } .confirm.compact #err { grid-area: err; }
     .confirm.compact .row-btns { display: contents; } .confirm.compact #goBtn { grid-area: go; } .confirm.compact #backBtn { grid-area: back; min-height: 34px; padding: 0 14px; font-size: 14px; }
-    .confirm.compact .seg-label, .confirm.compact:not(.moving) .when small { display: none; } .confirm.compact .seg { width: 100%; }
+    .confirm.compact .seg-label { display: none; } .confirm.compact .seg { width: 100%; }
     .confirm .when { font: 400 22px/1.25 var(--serif); margin: 0; font-variant-numeric: tabular-nums lining-nums; }
     html[lang="he"] .confirm .when { font-weight: 500; }
     .confirm .when small { display: block; font: 400 15px var(--sans); color: var(--ink3); margin-top: 3px; }
@@ -193,14 +193,13 @@
 (function () {
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbwBtanJVNrU-LLDOVeV1QjLNd0yj6x0SPnIppVpvMAHKuHtOc2ke5dFcEk7M5e4yr56FA/exec";
   var TZ = "Asia/Jerusalem";
-  var here = (Intl.DateTimeFormat().resolvedOptions().timeZone) || TZ;
   var params = new URLSearchParams(location.search);
   var token = params.get("c") || "";
   var state = { data: null, day: null, slot: null, mode: "book", moving: null, how: "zoom" };
   var T = {
     en: { title: "Book a session", titleC: "{n}, pick a time", lead: "Choose a day and an hour, on Zoom or in person.",
       leadC: "Choose a day and an hour. You can also move or cancel a session up to 24 hours before it starts.",
-      mine: "Your next sessions", pick: "Free times", pickMove: "Pick the new time", tzIL: "Times are Israel time.", tzBoth: "Times are Israel time, with your time ({z}) underneath.",
+      mine: "Your next sessions", pick: "Available times", pickMove: "Pick the new time", tzIL: "Israel time, with US Eastern time in brackets.", etName: "Eastern",
       loading: "Looking at the calendar", none: "No free times in the coming weeks. Please message me.", move: "Move", cancel: "Cancel", tooLate: "Less than 24 hours away: please message me to change it.",
       bookIt: "Book it", request: "Request this time", moveIt: "Move it here", back: "Back", name: "Your name", phone: "WhatsApp number (with country code)", email: "Email (optional)", note: "Anything you'd like me to know (optional)",
       okBook: "Booked! A confirmation with all the details is on its way to you.", okNew: "Thank you! The time is held for you. I'll be in touch on WhatsApp to confirm.", okMove: "Done, the session is moved. A confirmation is on its way.", okCancel: "The session is cancelled.",
@@ -209,7 +208,7 @@
       how: "How would you like to meet?", zoom: "Zoom", inPerson: "In person", morning: "Morning", afternoon: "Afternoon", evening: "Evening" },
     he: { title: "קביעת פגישה", titleC: "{n}, בחר/י זמן", lead: "בחרו יום ושעה, בזום או פנים אל פנים.",
       leadC: "בחר/י יום ושעה. אפשר גם להזיז או לבטל פגישה עד 24 שעות לפני שהיא מתחילה.",
-      mine: "הפגישות הבאות שלך", pick: "זמנים פנויים", pickMove: "בחר/י את הזמן החדש", tzIL: "השעות לפי שעון ישראל.", tzBoth: "השעות לפי שעון ישראל, ומתחת השעה אצלך ({z}).",
+      mine: "הפגישות הבאות שלך", pick: "זמנים פנויים", pickMove: "בחר/י את הזמן החדש", tzIL: "שעון ישראל, ובסוגריים שעון החוף המזרחי בארה״ב.", etName: "ניו יורק",
       loading: "בודק ביומן", none: "אין זמנים פנויים בשבועות הקרובים. אשמח שתכתבו לי.", move: "להזיז", cancel: "לבטל", tooLate: "פחות מ-24 שעות: כדי לשנות, כתבו לי.",
       bookIt: "לקבוע", request: "לבקש את הזמן הזה", moveIt: "להזיז לכאן", back: "חזרה", name: "שם", phone: "מספר וואטסאפ", email: "אימייל (לא חובה)", note: "משהו שחשוב לך שאדע (לא חובה)",
       okBook: "נקבע! אישור עם כל הפרטים בדרך אליך.", okNew: "תודה! הזמן שמור עבורך. אחזור אליך בוואטסאפ לאישור.", okMove: "הפגישה הוזזה. אישור בדרך אליך.", okCancel: "הפגישה בוטלה.",
@@ -223,9 +222,10 @@
   function loc() { return lang === "he" ? "he-IL" : "en-GB"; }
   function fmtDay(iso, opts) { return new Intl.DateTimeFormat(loc(), Object.assign({ timeZone: TZ }, opts)).format(new Date(iso)); }
   function hm(iso, zone) { return new Intl.DateTimeFormat(loc(), { timeZone: zone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso)); }
-  function zoneName() { try { return here.split("/").pop().replace(/_/g, " "); } catch (e) { return here; } }
+  function et(iso) { return "\u2066" + new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }).format(new Date(iso)) + "\u2069"; }
+  function etPart(iso) { return "(" + et(iso) + " " + t("etName") + ")"; }
   function dateLong(iso) { return fmtDay(iso, { weekday: "long", day: "numeric", month: "long" }); }
-  function whenLong(iso) { return dateLong(iso) + " " + t("at") + " " + hm(iso, TZ) + (here !== TZ ? " (" + hm(iso, here) + " " + zoneName() + ")" : ""); }
+  function whenLong(iso) { return dateLong(iso) + " " + t("at") + " " + hm(iso, TZ) + " " + etPart(iso); }
   function howText(m) { return m === "in_person" ? t("inPerson") : t("zoom"); }
   function show(id, on) { $(id).hidden = !on; }
   var STARS = [[22,6,4,1],[8,10,2,.7],[37,3,3,.85],[30,12,2,.6],[14,2,2,.8],[44,10,3,.75],[3,3,2,.55],[26,0,2,.65],[18,12,3,.9],[40,14,2,.5]];
@@ -239,7 +239,7 @@
     $("lead").textContent = c ? t("leadC") : t("lead");
     $("mineTitle").textContent = t("mine");
     $("pickTitle").textContent = state.mode === "move" ? t("pickMove") : t("pick");
-    $("tzNote").textContent = here !== TZ ? t("tzBoth", { z: zoneName() }) : t("tzIL");
+    $("tzNote").textContent = t("tzIL");
     $("lName").textContent = t("name"); $("lPhone").textContent = t("phone"); $("lEmail").textContent = t("email"); $("lNote").textContent = t("note");
     $("lMode").textContent = t("how"); $("lZoom").textContent = t("zoom"); $("lIn").textContent = t("inPerson");
     $("backBtn").textContent = t("back"); $("help").textContent = t("help");
@@ -315,7 +315,7 @@
         var b = document.createElement("button"); b.type = "button"; b.className = "slot " + (p[1] === "e" && hourOf(s.start) >= 20 ? "n" : p[1]);
         b.setAttribute("aria-pressed", state.slot && state.slot.start === s.start ? "true" : "false");
         b.textContent = hm(s.utc, TZ);
-        if (here !== TZ) { var sm = document.createElement("small"); sm.textContent = hm(s.utc, here) + " " + zoneName(); b.appendChild(sm); }
+        var sm = document.createElement("small"); sm.textContent = etPart(s.utc); b.appendChild(sm);
         b.onclick = function () { state.slot = s; renderSlots(); renderConfirm(); if (!state.data.client && state.mode === "book") setTimeout(function () { $("confirm").scrollIntoView({ behavior: "smooth", block: "start" }); }, 50); };
         g.appendChild(b);
       });
@@ -327,8 +327,9 @@
     var isNew = !state.data.client, moving = state.mode === "move";
     $("confirm").classList.toggle("form", isNew && !moving); $("confirm").classList.toggle("compact", !(isNew && !moving)); $("confirm").classList.toggle("moving", moving);
     $("whenText").innerHTML = ""; var compact = !(isNew && !moving), iso = state.slot.utc;
-    $("whenText").appendChild(document.createTextNode(compact ? fmtDay(iso, { weekday: "short", day: "numeric", month: "short" }) + " · " + hm(iso, TZ) + (here !== TZ ? " (" + hm(iso, here) + ")" : "") : whenLong(iso)));
-    var sm = document.createElement("small"); sm.textContent = (moving ? howText(state.moving.mode) : howText(state.how)) + " · " + (moving ? state.moving.minutes : state.data.minutes) + " " + t("min"); $("whenText").appendChild(sm);
+    var how = (moving ? howText(state.moving.mode) : howText(state.how)) + " · " + (moving ? state.moving.minutes : state.data.minutes) + " " + t("min");
+    $("whenText").appendChild(document.createTextNode(compact ? fmtDay(iso, { weekday: "short", day: "numeric", month: "short" }) + " · " + hm(iso, TZ) : whenLong(iso)));
+    var sm = document.createElement("small"); sm.textContent = compact ? etPart(iso) + (moving ? " · " + how : "") : how; $("whenText").appendChild(sm);
     show("modeBox", !moving);
     show("newFields", isNew && !moving); show("err", false);
     $("goBtn").textContent = moving ? t("moveIt") : (isNew ? t("request") : t("bookIt"));
