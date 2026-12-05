@@ -14,8 +14,8 @@ export const homeHero = {
   titleEm: "one human being.",
   lead:
     "They are two windows onto the same human reality. I'm Rav Yisrael Frenkel, and for more than twenty years people have trusted me with what they can't say out loud to anyone else. This is where the ideas begin, and where you can begin to learn them with me.",
-  photo: "/images/yisrael-blue-jacket.jpg",
-  photoAlt: "Rav Yisrael Frenkel smiling, in a dark jacket at a simcha",
+  photo: "/images/yisrael-white-shirt-sefarim.jpg",
+  photoAlt: "Rav Yisrael Frenkel smiling, in front of his sefarim",
   book: "Book a private session",
   explore: "Explore the topics",
   writeFirst: "Prefer to write first?",
@@ -59,8 +59,8 @@ export const doors = [
     titleStart: "Before the",
     titleEm: "chuppah.",
     lead: "Preparing for a marriage, and for the closeness inside it.",
-    image: "/images/yisrael-teaching-whiteboard.jpg",
-    imageAlt: "Rav Yisrael Frenkel teaching at a whiteboard",
+    image: "/images/yisrael-teaching-womens-class.jpg",
+    imageAlt: "Rav Yisrael Frenkel teaching a class in the shul",
     ctaLine: "Begin the conversation before the questions become private.",
     topics: [
       {
@@ -99,7 +99,7 @@ export const doors = [
     titleStart: "Desire and",
     titleEm: "purpose.",
     lead: "What we long for, and what we were sent here to do.",
-    image: "/images/yisrael-teaching-conversation.jpg",
+    image: "/images/yisrael-open-hands.jpg",
     imageAlt: "Rav Yisrael Frenkel teaching in conversation",
     tone: "apricot",
     reverse: true,
@@ -128,8 +128,8 @@ export const doors = [
     titleStart: "Healing.",
     titleEm: "",
     lead: "For what has been carried alone, sometimes for years.",
-    image: "/images/chaburah-in-person.jpg",
-    imageAlt: "Rav Yisrael Frenkel teaching an in-person Chaburah",
+    image: "/images/yisrael-armchair.jpg",
+    imageAlt: "Rav Yisrael Frenkel sitting in an armchair, listening",
     ctaLine: "You do not have to arrive with the words.",
     topics: [
       {
@@ -165,8 +165,8 @@ export const doors = [
     titleStart: "Torah",
     titleEm: "itself.",
     lead: "The source all of it grows from.",
-    image: "/images/yisrael-study-desk.jpg",
-    imageAlt: "Rav Yisrael Frenkel studying at his desk",
+    image: "/images/yisrael-learning-sefer.jpg",
+    imageAlt: "Rav Yisrael Frenkel learning from an open sefer",
     tone: "plum",
     reverse: true,
     topics: [

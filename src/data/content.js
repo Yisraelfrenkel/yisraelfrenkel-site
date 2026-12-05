@@ -410,7 +410,7 @@ export const about = {
       // the hinge from biography into philosophy — the bookshelf becomes
       // symbolic right as the "what fascinates me" reflection begins.
       type: "photo",
-      src: "/images/yisrael-study-desk.jpg",
+      src: "/images/yisrael-learning-sefer-tall.jpg",
       alt: "Rav Yisrael Frenkel learning at his desk",
     },
     {
@@ -464,7 +464,7 @@ export const about = {
       // The page should end on what he's spent his life giving away, not
       // only what he's learned — mid-write at the whiteboard, not posed.
       type: "photo",
-      src: "/images/yisrael-teaching-conversation.jpg",
+      src: "/images/yisrael-open-hands.jpg",
       alt: "Rav Yisrael Frenkel mid-explanation, seforim behind him",
     },
   ],

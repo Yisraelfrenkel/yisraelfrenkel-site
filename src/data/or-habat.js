@@ -168,7 +168,7 @@ export const investment = {
 
 export const why = {
   heading: "Why I teach this",
-  image: "/images/yisrael-teaching-conversation.jpg",
+  image: "/images/yisrael-open-hands.jpg",
   imageAlt: "Rav Yisrael Frenkel in conversation",
   paragraphs: [
     "For more than twenty years I have sat with couples, with chassanim, and with women carrying the pain of marriages that didn't work. Not bad people. Not bad marriages. Two people who were never shown how a husband and a wife actually fit together.",
