@@ -79,9 +79,11 @@ export const doors = [
       },
       {
         slug: "marriage-course",
-        title: "Marriage, Understood",
-        text: "A course for couples who want to understand each other, not only manage each other.",
-        tag: "Coming",
+        title: "Or HaYichud",
+        subtitle: "Becoming One · a marriage course for couples",
+        text: "A course for couples who want to understand each other, not only manage each other. Privately, or in a small Zoom group that is forming now.",
+        href: "/or-hayichud/",
+        tag: "Open",
       },
       {
         slug: "or-hazivug",
