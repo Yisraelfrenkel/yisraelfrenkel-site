@@ -1,0 +1,18 @@
+---
+// A helper's own link to a circle page: /orhaisha/<slug>/<name> (names listed in circles.js `referrers`).
+// Same page as /orhaisha/<slug>; the sign-up button adds ?ref=<name>, which Tally saves in its hidden field "ref",
+// so the sign-up sheet shows who brought her.
+import CirclePage from '../../../components/CirclePage.astro';
+import { circles } from '../../../data/circles.js';
+
+export function getStaticPaths() {
+  return circles.flatMap((circle) =>
+    (circle.referrers || []).map((ref) => ({
+      params: { circle: circle.slug, ref },
+      props: { circle: { ...circle, signupLink: circle.signupLink ? `${circle.signupLink}?ref=${encodeURIComponent(ref)}` : circle.signupLink } },
+    }))
+  );
+}
+const { circle } = Astro.props;
+---
+<CirclePage circle={circle} variant="teaser" />

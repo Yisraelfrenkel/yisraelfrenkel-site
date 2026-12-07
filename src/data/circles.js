@@ -61,6 +61,9 @@ export const circles = [
     photo: '/orhaisha/circles/zoom.jpg', // sent 2026-11-19
     about: "Sharona Noy is a marriage and intimacy coach, trained through the Torah Psychology School of Counseling and Coaching, an affiliate of the International Coaching Federation (ICF). She is also trained in Emotion Aid, an approach to emotional resilience, and believes deeply in the connection between mind and body. Her work is helping women and couples build meaningful, healthy and fulfilling relationships.", // approved by her 2026-11-20; its last sentence (about the circle) dropped 2026-11-21 at the Rav's request: the circle paragraph under the bio says it
     signupLink: 'https://tally.so/r/q5G2y8',
+    // People who share the course with their own link: /orhaisha/zoom/<name> shows this same page, and her sign-up
+    // button adds ?ref=<name> so the Tally form (hidden field "ref") marks who brought each woman (Frady, 2026-12-08).
+    referrers: ['frady'],
     payLink: null,   // the Rav's own payment link for women joining on Zoom
     ready: false,
   },
