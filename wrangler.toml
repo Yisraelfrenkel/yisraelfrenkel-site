@@ -17,6 +17,10 @@ class_name = "Seating"
 name = "SEUDAH"
 class_name = "Seudah"
 
+[[durable_objects.bindings]]
+name = "COURSES"
+class_name = "CourseSignups"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Seating"]
@@ -24,3 +28,7 @@ new_sqlite_classes = ["Seating"]
 [[migrations]]
 tag = "v2"
 new_sqlite_classes = ["Seudah"]
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["CourseSignups"]

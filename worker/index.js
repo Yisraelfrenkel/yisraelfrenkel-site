@@ -343,12 +343,99 @@ export class Seudah extends DurableObject {
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Course sign-ups (Or HaYichud). A couple fills in the form on the site, is
+   sent to the payment page, and the payment page sends them back to a
+   "paid" page that marks their sign-up as paid. A job on the Rav's computer
+   reads the list (with a token set on first use and stored here as a salted
+   hash, because this repository is public) and sends the emails.
+--------------------------------------------------------------------------- */
+export class CourseSignups extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    const sql = ctx.storage.sql;
+    sql.exec(`CREATE TABLE IF NOT EXISTS signups (
+      id TEXT PRIMARY KEY, course TEXT NOT NULL, created_at TEXT NOT NULL,
+      paid_at TEXT NOT NULL DEFAULT '', data TEXT NOT NULL)`);
+    sql.exec(`CREATE TABLE IF NOT EXISTS settings (
+      key TEXT PRIMARY KEY, value TEXT NOT NULL)`);
+  }
+  #rows(query, ...bind) {
+    return this.ctx.storage.sql.exec(query, ...bind).toArray();
+  }
+  #setting(key) {
+    return this.#rows("SELECT value FROM settings WHERE key = ?", key)[0]?.value ?? null;
+  }
+  add(course, data) {
+    const count = this.#rows("SELECT COUNT(*) AS n FROM signups")[0].n;
+    if (count > 5000) return { error: "Sign-up is closed. Please write to us.", status: 503 };
+    const id = crypto.randomUUID();
+    this.#rows(
+      "INSERT INTO signups (id, course, created_at, data) VALUES (?, ?, ?, ?)",
+      id, course, new Date().toISOString(), JSON.stringify(data)
+    );
+    return { ok: true, id };
+  }
+  paid(course, id) {
+    const row = this.#rows("SELECT paid_at FROM signups WHERE id = ? AND course = ?", id, course)[0];
+    if (!row) return { error: "Sign-up not found.", status: 404 };
+    if (!row.paid_at)
+      this.#rows("UPDATE signups SET paid_at = ? WHERE id = ?", new Date().toISOString(), id);
+    return { ok: true };
+  }
+  async list(course, token) {
+    if (token.length < 24) return { error: "Not allowed.", status: 403 };
+    let salt = this.#setting("salt");
+    if (!salt) {
+      // First use: whoever holds the token now owns the list.
+      salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+      this.#rows("INSERT INTO settings (key, value) VALUES ('salt', ?)", salt);
+      this.#rows("INSERT INTO settings (key, value) VALUES ('hash', ?)", await hash(token, salt));
+    } else if (!sameString(await hash(token, salt), this.#setting("hash") ?? "")) {
+      return { error: "Not allowed.", status: 403 };
+    }
+    return {
+      ok: true,
+      signups: this.#rows(
+        "SELECT id, created_at, paid_at, data FROM signups WHERE course = ? ORDER BY created_at", course
+      ).map((r) => ({ id: r.id, created_at: r.created_at, paid_at: r.paid_at, ...JSON.parse(r.data) })),
+    };
+  }
+}
+
+const COURSES = new Set(["or-hayichud"]);
+
+async function courseRoute(request, env, url) {
+  const m = url.pathname.match(/^\/api\/course\/([a-z-]+)\/(signup|paid|list)$/);
+  if (!m || !COURSES.has(m[1]) || request.method !== "POST")
+    return json({ error: "Not found." }, 404);
+  const body = await request.json().catch(() => ({}));
+  const store = env.COURSES.get(env.COURSES.idFromName("main"));
+  if (m[2] === "signup") {
+    const d = {
+      husband: clean(body.husband, 40), wife: clean(body.wife, 40), last: clean(body.last, 60),
+      whatsapp: clean(body.whatsapp, 30), email: clean(body.email, 120).toLowerCase(),
+      city: clean(body.city, 80), note: clean(body.note, 1000),
+    };
+    if (d.husband.length < 2 || d.wife.length < 2 || d.last.length < 2)
+      return json({ error: "Please fill in both first names and your last name." }, 400);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email))
+      return json({ error: "Please enter a valid email address." }, 400);
+    if (d.whatsapp.replace(/\D/g, "").length < 7)
+      return json({ error: "Please enter a WhatsApp number." }, 400);
+    return reply(await store.add(m[1], d));
+  }
+  if (m[2] === "paid") return reply(await store.paid(m[1], clean(body.id, 40)));
+  return reply(await store.list(m[1], clean(body.token, 200)));
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
 
     try {
+      if (url.pathname.startsWith("/api/course/")) return await courseRoute(request, env, url);
       // One chart and one seudah, so one object each. Everything is
       // serialised through them.
       const room = env.SEATING.get(env.SEATING.idFromName("main"));
