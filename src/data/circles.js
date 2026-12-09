@@ -64,7 +64,7 @@ export const circles = [
     // People who share the course with their own link: /orhaisha/zoom/<name> shows this same page, and her sign-up
     // button adds ?ref=<name> so the Tally form (hidden field "ref") marks who brought each woman (Frady, 2026-12-08).
     referrers: ['frady'],
-    payLink: null,   // the Rav's own payment link for women joining on Zoom
+    payLink: 'https://secure.cardcom.solutions/EA/EA5/0BDvZoysBkSkA0odnFVrqw',   // the Rav's own payment link (CardCom, through the shul) for women joining on Zoom
     ready: false,
   },
 ];
