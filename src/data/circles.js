@@ -1,4 +1,4 @@
-// The circles abroad for The Love You're Meant to Build (Or HaIsha).
+// The circles abroad for The Love You're Meant to Build (Or Haisha).
 // Each circle gets two pages, built from src/components/CirclePage.astro:
 //   /orhaisha/<slug>               the teaser page (preview video, no class)
 //   /orhaisha/<slug>/first-class   the same page with the first class embedded, sent out after it
