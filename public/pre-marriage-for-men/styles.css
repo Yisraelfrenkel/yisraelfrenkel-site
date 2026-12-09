@@ -61,3 +61,5 @@ footer{background:#fff3dc;color:var(--ink);border-top:1px solid var(--line)}
 .price-grid span strong{font-family:var(--sans);font-weight:700;letter-spacing:0;color:var(--forest)}
 .kind{max-width:620px;margin:0 auto 26px;color:var(--muted)}.kind a,.section-lead a{color:var(--forest);font-weight:600}
 @media(max-width:560px){.price{padding:72px 0}.price-grid{grid-template-columns:1fr}}
+
+.ask-line{margin:26px 0 0;font-size:16px;opacity:.92}.ask-line a{color:inherit;font-weight:700;text-underline-offset:3px}
