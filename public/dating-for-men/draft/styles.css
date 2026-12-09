@@ -23,7 +23,7 @@ body{background:var(--bg)}
 .lead{color:var(--muted)}
 .hero-art{background:#fff;border:8px solid #fff;box-shadow:0 30px 60px rgba(150,100,20,.25);height:470px}
 .hero-art:before,.hero-art:after{display:none}
-.hero-art img{filter:none;object-position:52% 30%}
+.hero-art img{filter:none;object-position:50% 15%}
 .four{background:var(--forest);color:#fff;padding:20px 0;text-align:center}
 .four .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font:700 15px var(--sans);letter-spacing:.14em;text-transform:uppercase}
 .four i{color:#f3c96b;font-style:normal}
