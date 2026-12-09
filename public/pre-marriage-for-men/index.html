@@ -1,83 +1,235 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A six-class pre-marriage Torah course for men, before and during dating, with Rav Yisrael Frenkel.">
-  <title>The Marriage You're Meant to Build — Rav Yisrael Frenkel</title>
-  <meta property="og:title" content="The Marriage You're Meant to Build">
-  <meta property="og:description" content="A six-class pre-marriage Torah course for men, taught live on Zoom by Rav Yisrael Frenkel. The first class is free.">
-  <meta property="og:image" content="https://yisraelfrenkel.com/pre-marriage-for-men/assets/share.jpg">
-  <meta property="og:url" content="https://yisraelfrenkel.com/pre-marriage-for-men/">
-  <meta property="og:type" content="website">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="The Marriage You're Meant to Build">
+<meta property="og:description" content="A six-class pre-marriage Torah course for men, taught live on Zoom by Rav Yisrael Frenkel. The first class is free.">
+<meta property="og:image" content="https://yisraelfrenkel.com/pre-marriage-for-men/assets/share.jpg">
+<meta property="og:url" content="https://yisraelfrenkel.com/pre-marriage-for-men/">
+<meta property="og:type" content="website">
+<meta name="description" content="A six-class pre-marriage Torah course for men, before and during dating, taught by Rav Yisrael Frenkel.">
+<title>The Marriage You're Meant to Build — Rav Yisrael Frenkel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf7ef;--paper:#fffdf8;--ink:#202b2e;--muted:#4d5b5c;--line:#e4d9c4;--gold:#c08a2e;--gold-2:#e9cf97;--forest:#2e4a3e;--forest-2:#243b32;--apricot:#fde6c8;--apricot-2:#fbd9b0;--sage:#eef2e8;--serif:"Fraunces",Georgia,serif;--sans:"Inter",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}h1,h2,h3,p,figure,blockquote{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;line-height:1.06}
+h2{font-size:clamp(36px,4.6vw,60px)}h2 em,h1 em{font-style:italic;color:var(--gold)}
+.wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+.center{text-align:center}
+.label{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.label:before,.label:after{content:"";width:34px;height:1px;background:var(--gold)}
+.label.left:before{display:none}
+.dia{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto;max-width:260px}.dia:before,.dia:after{content:"";height:1px;flex:1;background:var(--gold)}.dia i{width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:999px;background:var(--forest);color:#fff;text-decoration:none;font-size:15px;font-weight:700;box-shadow:0 12px 26px rgba(46,74,62,.25);transition:.2s}
+.btn:hover{background:var(--forest-2);transform:translateY(-2px)}.btn.small{min-height:42px;padding:0 20px;font-size:13px;box-shadow:none}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid var(--gold);border-radius:999px;text-decoration:none;font-size:14px;font-weight:600;color:var(--forest);background:var(--paper)}
+.pill:hover{background:var(--gold);color:#fff}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(251,247,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;gap:20px}.nav .mark img{width:150px}
+.nav nav{margin-left:auto;display:flex;gap:4px;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+.nav nav a{padding:7px 16px;border-radius:999px;text-decoration:none;font:500 15px var(--serif);color:var(--forest)}.nav nav a:hover{background:var(--apricot)}
+/* hero */
+.hero{padding:clamp(36px,5vw,70px) 0 clamp(40px,5vw,70px);background:radial-gradient(900px 500px at 88% 0%,#fde3ad 0,rgba(253,227,173,0) 70%)}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(34px,6vw,90px);align-items:center}
+.hero h1{font-size:clamp(46px,6.6vw,92px);margin:18px 0 22px}.hero h1 em{display:block}
+.say{font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif);color:#3c4a4b;max-width:620px}.say b{font-weight:500;color:var(--gold)}
+.who{margin:24px 0 0;padding-top:18px;position:relative;max-width:600px}.who:before{content:"";position:absolute;top:0;left:0;width:64px;height:2px;background:var(--gold)}
+.who small{display:block;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.who p{font:400 21px/1.45 var(--serif)}
+.taught{margin:18px 0 26px;font:italic 500 20px var(--serif);color:var(--forest)}
+.hero-art{position:relative;justify-self:center;width:min(100%,460px)}
+.hero-art img{width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:54% 30%;border-radius:240px 240px 18px 18px}
+.hero-art:before{content:"";position:absolute;inset:-12px;border:1px solid var(--gold);border-radius:252px 252px 26px 26px;pointer-events:none}
+.invite{display:inline-flex;align-items:center;gap:14px;padding:10px 20px 10px 10px;border:1px solid var(--gold);border-radius:999px;background:var(--paper);text-decoration:none;margin-bottom:22px}
+.invite img{width:58px;height:58px;border-radius:50%;object-fit:cover}.invite small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}.invite strong{display:block;font:500 20px var(--serif)}.invite em{display:block;font:italic 14px var(--serif);color:var(--muted)}
+/* band */
+.band{background:var(--forest);color:#fff;padding:18px 0}.band .wrap{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 26px;font:italic 400 clamp(19px,2.2vw,27px) var(--serif)}
+.band i{width:7px;height:7px;background:var(--gold-2);transform:rotate(45deg)}
+/* intro */
+.intro{padding:clamp(48px,6vw,84px) 0 clamp(40px,5vw,64px)}
+.lead{font:italic 400 clamp(22px,2.6vw,33px)/1.4 var(--serif);color:#34423f;max-width:1040px;margin:18px auto 0}
+.intro h2{font-size:clamp(40px,5.6vw,76px);margin-bottom:30px}
+.qs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.q{background:var(--paper);border:1px solid var(--gold-2);border-radius:14px;padding:24px 20px 22px;text-align:center;position:relative}
+.q:before{content:"";position:absolute;inset:6px;border:1px solid rgba(192,138,46,.28);border-radius:9px;pointer-events:none}
+.ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);margin:0 auto 14px;background:#fff8ea}.ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.q p{font:500 21px/1.28 var(--serif)}
+.answer{margin:34px auto 0;max-width:900px;font:500 clamp(24px,3vw,38px)/1.25 var(--serif);color:var(--forest)}.answer em{font-style:italic;color:var(--gold)}
+/* myths */
+.myths{background:linear-gradient(180deg,var(--apricot),var(--apricot-2));padding:clamp(48px,6vw,84px) 0}
+.myths h2{margin:14px 0 30px}
+.myth-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.myth{background:rgba(255,253,248,.72);border-radius:14px;padding:26px 24px;border-top:3px solid var(--gold);text-align:center}
+.myth small{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.myth p{font:italic 400 22px/1.35 var(--serif);color:#5a4a3a}
+.truth{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-top:22px;align-items:stretch}
+.truth>div,.truth blockquote{border-radius:14px;padding:32px 30px;display:flex;flex-direction:column;justify-content:center}
+.truth>div{background:var(--forest);color:#fff}.truth>div h3{font-size:clamp(28px,3vw,38px);color:var(--gold-2);margin-bottom:10px;font-style:italic;font-weight:400}.truth>div p{font:400 21px/1.45 var(--serif)}
+.truth blockquote{background:var(--paper);border:1px solid var(--gold);position:relative}
+.truth blockquote p{font:italic 500 clamp(25px,2.7vw,33px)/1.22 var(--serif)}.truth cite{display:block;margin-top:14px;font:italic 16px var(--serif);color:var(--gold)}
+/* classes */
+.classes{padding:clamp(48px,6vw,84px) 0}
+.classes h2{margin:14px auto 30px}
+.class-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cl{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px 26px 24px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(32,43,46,.05)}
+.cl:before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+.cl .no{font:italic 400 54px/1 var(--serif);color:var(--gold)}
+.cl small{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:2px 0 10px}
+.cl h3{font-size:27px;margin-bottom:8px}
+.cl .ask{font:italic 400 19px/1.35 var(--serif);color:var(--forest);padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--gold-2)}
+.cl p:last-child{font-size:16px;color:var(--muted);line-height:1.55}
+/* teacher */
+.teacher{background:var(--sage);padding:clamp(48px,6vw,84px) 0}
+.teacher-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:clamp(30px,6vw,80px);align-items:center}
+.teacher figure{position:relative;justify-self:center;width:min(100%,360px)}.teacher figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:200px 200px 16px 16px}
+.teacher figure:before{content:"";position:absolute;inset:-10px;border:1px solid var(--gold);border-radius:210px 210px 24px 24px}
+.teacher h2{margin:10px 0 16px}.teacher p.t{font:400 21px/1.5 var(--serif);margin-bottom:14px;max-width:640px}
+.sig{font:italic 500 26px var(--serif);color:var(--gold);margin-top:6px}
+/* how */
+.how{padding:clamp(48px,6vw,84px) 0}
+.how h2{margin:14px 0 28px}
+.slip{background:var(--paper);border:1px solid var(--gold);border-radius:18px;position:relative;padding:38px clamp(20px,4vw,46px) 0;box-shadow:0 18px 50px rgba(32,43,46,.08);overflow:hidden}
+.slip:before{content:"";position:absolute;inset:8px;border:1px solid rgba(192,138,46,.3);border-radius:12px;pointer-events:none}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.step{text-align:center;padding:0 22px 30px}.step+.step{border-left:1px solid var(--gold-2)}
+.step .ic{width:64px;height:64px}.step .ic svg{width:30px;height:30px}
+.step small{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.step h3{font-size:30px;margin:4px 0 8px}.step p{font:400 18px/1.45 var(--serif);color:#3c4a4b}
+.when{margin:0 calc(-1*clamp(20px,4vw,46px));background:var(--forest);color:#fff;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;position:relative}
+.when div{padding:18px 12px}.when div+div{border-left:1px solid rgba(233,207,151,.35)}
+.when small{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2)}.when b{font:500 22px var(--serif)}
+.near{margin-top:22px;font:italic 400 19px var(--serif);color:var(--muted)}.near .pill{margin-left:8px;font-style:normal}
+/* price */
+.price{background:linear-gradient(180deg,var(--apricot),var(--apricot-2));padding:clamp(48px,6vw,84px) 0}
+.price h2{margin:14px 0 28px}
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:820px;margin:0 auto 22px}
+.pr{background:var(--paper);border:1px solid var(--gold);border-radius:16px;padding:28px 26px;text-align:center}
+.pr small{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.pr b{display:block;font:500 clamp(54px,6vw,72px)/1.05 var(--serif);margin:6px 0 8px}
+.pr p{font:400 18px/1.45 var(--serif);color:#3c4a4b}.pr p strong{color:var(--forest)}.pr .pill{margin-top:14px}
+.kind{font:italic 400 19px/1.5 var(--serif);max-width:640px;margin:0 auto 24px}.kind a{color:var(--forest);font-weight:500}
+/* footer */
+footer{background:var(--forest);color:#f4efe4;padding:44px 0 30px;text-align:center}
+footer .askq{font:italic 400 clamp(21px,2.4vw,28px)/1.35 var(--serif);margin-bottom:14px}
+footer .pill{background:transparent;color:var(--gold-2);border-color:var(--gold-2)}footer .pill:hover{background:var(--gold-2);color:var(--forest)}
+.flinks{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:26px 0 18px}
+footer .mark{width:150px;margin:0 auto 10px;filter:brightness(0) invert(1);opacity:.9}
+footer small{font-size:13px;color:#b9c7bd}
+@media(max-width:900px){.hero-grid,.teacher-grid,.truth{grid-template-columns:1fr}.qs{grid-template-columns:1fr 1fr}.myth-grid,.class-grid{grid-template-columns:1fr}.nav nav{display:none}.nav .btn{margin-left:auto}.hero-art{order:-1;width:min(78%,340px)}}
+@media(min-width:640px) and (max-width:900px){.class-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){body{font-size:16px}.wrap{width:calc(100% - 36px)}.nav{height:62px}.nav .mark img{width:118px}.btn.small{min-height:38px;padding:0 14px;font-size:12px;white-space:nowrap}.steps,.when,.price-grid{grid-template-columns:1fr}.step+.step{border-left:0;border-top:1px solid var(--gold-2);padding-top:26px}.when div+div{border-left:0;border-top:1px solid rgba(233,207,151,.35)}.when div{padding:12px}.q p{font-size:19px}.label:before,.label:after{width:20px}.near .pill{margin:10px 0 0}.band .wrap{gap:4px 16px}}
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header"><div class="wrap nav">
-    <a class="wordmark" href="#top" aria-label="Yisrael Frenkel home"><img src="assets/yisrael-frenkel-wordmark.png" alt="Yisrael Frenkel"></a>
-    <nav class="desktop-nav" aria-label="Main navigation"><a href="#classes">The classes</a><a href="#how">How it works</a><a href="#price">The price</a><a href="#about">About Rav Frenkel</a></nav>
-    <a class="btn small nav-cta" href="https://tally.so/r/q5dqRk">Reserve my place</a>
-  </div></header>
+<header><div class="wrap nav">
+  <a class="mark" href="#top" aria-label="Yisrael Frenkel"><img src="assets/yisrael-frenkel-wordmark.png" alt="Yisrael Frenkel"></a>
+  <nav aria-label="Main"><a href="#classes">The classes</a><a href="#teacher">Your teacher</a><a href="#how">How it works</a><a href="#price">The price</a></nav>
+  <a class="btn small" href="https://tally.so/r/q5dqRk">Reserve my place</a>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="label left">A pre-marriage Torah course for men</span>
+    <h1>The Marriage You're <em>Meant to Build</em></h1>
+    <p class="say">Learn what a marriage is meant to be, so you date to build it: a home where your wife is <b>truly happy</b>, and loves and respects you.</p>
+    <div class="who"><small>Who it is for</small><p>Young men in shidduchim, before you date or while you're dating, and men looking for a second chance at a good marriage.</p></div>
+    <p class="taught">Taught by Rav Yisrael Frenkel</p>
+    <a class="btn" href="https://tally.so/r/q5dqRk">Reserve my place</a>
+  </div>
+  <figure class="hero-art"><img src="assets/yisrael-smiling-teaching.jpg" alt="Rav Yisrael Frenkel smiling as he teaches in the shul"></figure>
+</div></section>
 
-  <main id="main">
-    <section class="hero" id="top"><div class="hero-grid wrap">
-      <div class="hero-copy">
-        <p class="kicker">A six-class pre-marriage Torah course for men</p>
-        <h1>The Marriage You're <em>Meant to Build</em></h1>
-        <p class="pre">Before you date, or while you're dating</p><p class="tagline">Learn what a marriage is meant to be, so you date to build it: a home where your wife is <b>truly happy</b>, and loves and respects you.</p>
-        <p class="lead">For young men in shidduchim, and for men looking for a second chance at a good marriage.</p>
-        <a class="btn" href="https://tally.so/r/q5dqRk">Reserve my place</a>
-      </div>
-      <figure class="hero-art"><img src="assets/yisrael-smiling-teaching.jpg" alt="Rav Yisrael Frenkel smiling as he teaches in the shul"></figure>
-    </div></section>
+<section class="band"><div class="wrap"><span>Success</span><i></i><span>Happiness</span><i></i><span>Fulfillment</span><i></i><span>A happy wife</span></div></section>
 
-    <section class="four"><div class="wrap"><span>Success</span><i>·</i><span>Happiness</span><i>·</i><span>Fulfillment</span><i>·</i><span>A happy wife</span></div></section>
+<section class="intro"><div class="wrap center">
+  <span class="label">You already want this</span>
+  <p class="lead">Nobody has to convince you to want a good marriage. A home that is calm. A wife who is truly happy, who loves you and respects you, and is glad you walked in. The feeling that you are succeeding at the most important thing you will ever build.</p>
+  <div class="dia"><i></i></div>
+  <h2>What nobody gave you is <em>the how.</em></h2>
+  <div class="qs">
+    <div class="q"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z"/></svg></span><p>What does she actually need from you?</p></div>
+    <div class="q"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.6-3.8 3.4-6 7-6s6.4 2.2 7 6"/></svg></span><p>What do you need from her?</p></div>
+    <div class="q"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 9h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.500a2.5 2.5 0 0 1 0 5H17M8 3v2.500M12 3v2.5"/></svg></span><p>What do you do on a date?</p></div>
+    <div class="q"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 5l2-2 2 2"/></svg></span><p>How do you know she is the one, and not just the one in front of you?</p></div>
+  </div>
+  <p class="answer">The Torah answers all of it. It asks a lot of a husband, and <em>every part of it can be done.</em></p>
+</div></section>
 
-    <section class="facts"><div class="wrap facts-grid">
-      <div><strong>6 Sundays</strong><span>An hour of teaching, then your questions</span></div>
-      <div><strong>Live on Zoom</strong><span>With Rav Yisrael Frenkel</span></div>
-      <div><strong>A men's circle</strong><span>After class, sharing what it means to you</span></div>
-      <div><strong>Sunday, January 3</strong><span>2:00 pm Eastern · 9:00 pm Israel. First class free</span></div>
-    </div></section>
+<section class="myths"><div class="wrap center">
+  <span class="label">A different starting point</span>
+  <h2>Much of what we were taught is <em>not true.</em></h2>
+  <div class="myth-grid">
+    <div class="myth"><small>We were taught</small><p>Marriage is hard, and a good man suffers quietly.</p></div>
+    <div class="myth"><small>We were taught</small><p>The holy things are in the beis medrash, and the rest is a distraction.</p></div>
+    <div class="myth"><small>The screen and the culture taught us</small><p>What to want, and what a woman is.</p></div>
+  </div>
+  <div class="truth">
+    <div><h3>None of it is true.</h3><p>A man can relearn what he wants. When he does, he dates differently, he chooses differently, and he builds a different home.</p></div>
+    <blockquote><p>“Sitting and listening to your wife is avodas Hashem.”</p><cite>Rav Yisrael Frenkel</cite></blockquote>
+  </div>
+</div></section>
 
-    <section class="opening"><div class="wrap narrow">
-      <p class="kicker gold">Before the first date</p><h2>You already want this.</h2>
-      <p>Nobody has to convince you to want a good marriage. A home that is calm. A wife who is truly happy, who loves you and respects you, and is glad you walked in. The feeling that you are succeeding at the most important thing you will ever build.</p>
-      <p>What nobody gave you is the how. What does she actually need from you? What do you need from her? What do you do on a date? How do you know she is the one, and not just the one in front of you?</p>
-      <p>The Torah answers all of it. It asks a lot of a husband, and every part of it can be done.</p>
-    </div></section>
+<section class="classes" id="classes"><div class="wrap center">
+  <span class="label">The course</span>
+  <h2>Six classes, in the order <em>a man lives them</em></h2>
+  <div class="class-grid">
+    <article class="cl"><div class="no">1</div><small>Class one</small><h3>What marriage really is</h3><p class="ask">Is this going to be good?</p><p>The myths we grew up on, and the truth. What you promise under the chuppah, read as a man's job description, and why every line of it is doable.</p></article>
+    <article class="cl"><div class="no">2</div><small>Class two</small><h3>Her, and you</h3><p class="ask">What does she need from me, and what do I get?</p><p>The essence of a woman and of a man. Her need to feel safe and known; your need for respect and a wife who believes in you. How the two complete each other.</p></article>
+    <article class="cl"><div class="no">3</div><small>Class three</small><h3>Relearning desire</h3><p class="ask">Is what I want what I really want?</p><p>Desire is holy. What the world taught us about it, what is true, and what that changes in the way you date and the way you choose.</p></article>
+    <article class="cl"><div class="no">4</div><small>Class four</small><h3>What makes or breaks a marriage</h3><p class="ask">What destroys it, and what repairs it?</p><p>Anger. Going silent. Getting defensive. Differences in hashkafa. How to repair after someone was hurt.</p></article>
+    <article class="cl"><div class="no">5</div><small>Class five</small><h3>Dating that builds</h3><p class="ask">What is dating for, and what do I do on a date?</p><p>Dating as building, not only checking. Friendship, fun, taking care of her in small ways. What a shadchan is for.</p></article>
+    <article class="cl"><div class="no">6</div><small>Class six</small><h3>Choosing, and saying yes</h3><p class="ask">Is she the one, or am I afraid?</p><p>Red flags as signals to look deeper. Settling and being picky. How to end it with kavod. How to say yes.</p></article>
+  </div>
+</div></section>
 
-    <section class="dark-reframe"><div class="wrap reframe-grid">
-      <div><p class="kicker gold">A different starting point</p><h2>Much of what we were taught is not true.</h2>
-        <p>We were taught that marriage is hard, and that a good man suffers quietly. We were taught that the holy things are in the beis medrash and the rest is a distraction. And the screen and the culture taught us what to want, and what a woman is.</p>
-        <p>None of it is true. A man can relearn what he wants. When he does, he dates differently, he chooses differently, and he builds a different home.</p>
-      </div>
-      <blockquote class="quote-card"><p>“Sitting and listening to your wife is avodas Hashem.”</p><cite>— Rav Yisrael Frenkel</cite></blockquote>
-    </div></section>
+<section class="teacher" id="teacher"><div class="wrap teacher-grid">
+  <figure><img src="assets/rav-yisrael-frenkel.jpg" alt="Rav Yisrael Frenkel in front of the Aron Kodesh"></figure>
+  <div>
+    <span class="label left">Taught by</span>
+    <h2>Rav Yisrael Frenkel</h2>
+    <p class="t">Rav Yisrael Frenkel is the Rav of Kehilat Chaverim in Yerushalayim. He has prepared chassanim for marriage for many years, and works with men and couples on marriage, intimacy and emotional health.</p>
+    <p class="t">The same course for young women, The Love You're Meant to Build, has run in Yerushalayim and is running now in America.</p>
+    <p class="sig">Yisrael Frenkel</p>
+  </div>
+</div></section>
 
-    <section class="classes" id="classes"><div class="wrap">
-      <div class="centered intro"><p class="kicker">The six classes</p><h2>Six classes, in the order a man lives them</h2></div>
-      <div class="class-list">
-        <details open><summary><span class="class-no">01</span><span><strong>What marriage really is.</strong><i>Is this going to be good?</i></span></summary><p> The myths we grew up on, and the truth. What you promise under the chuppah, read as a man's job description, and why every line of it is doable.</p></details>
-        <details open><summary><span class="class-no">02</span><span><strong>Her, and you.</strong><i>What does she need from me, and what do I get?</i></span></summary><p>The essence of a woman and of a man. Her need to feel safe and known; your need for respect and a wife who believes in you. How the two complete each other.</p></details>
-        <details open><summary><span class="class-no">03</span><span><strong>Relearning desire.</strong><i>Is what I want what I really want?</i></span></summary><p>Desire is holy. What the world taught us about it, what is true, and what that changes in the way you date and the way you choose.</p></details>
-        <details open><summary><span class="class-no">04</span><span><strong>What makes or breaks a marriage.</strong><i>What destroys it, and what repairs it?</i></span></summary><p>Anger. Going silent. Getting defensive. Differences in hashkafa. How to repair after someone was hurt.</p></details>
-        <details open><summary><span class="class-no">05</span><span><strong>Dating that builds.</strong><i>What is dating for, and what do I do on a date?</i></span></summary><p>Dating as building, not only checking. Friendship, fun, taking care of her in small ways. What a shadchan is for.</p></details>
-        <details open><summary><span class="class-no">06</span><span><strong>Choosing, and saying yes.</strong><i>Is she the one, or am I afraid?</i></span></summary><p>Red flags as signals to look deeper. Settling and being picky. How to end it with kavod. How to say yes.</p></details>
-      </div>
-    </div></section>
+<section class="how" id="how"><div class="wrap center">
+  <span class="label">The rhythm of the evening</span>
+  <h2>How a class works</h2>
+  <div class="slip">
+    <div class="steps">
+      <div class="step"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.500C6.5 4.5 9.5 4.7 12 6c2.5-1.3 5.5-1.5 8-.5V18c-2.5-1-5.5-.8-8 .5-2.5-1.3-5.5-1.5-8-.5zM12 6v12.5"/></svg></span><small>First</small><h3>Teaching</h3><p>Rav Frenkel teaches for an hour, live on Zoom.</p></div>
+      <div class="step"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 5h14v10H10l-4 3.500V15H5z"/><path d="M10.5 8.700a1.6 1.6 0 1 1 2.3 1.500c-.5.3-.8.6-.8 1.100M12 13.200v.1"/></svg></span><small>Then</small><h3>Questions</h3><p>Ask what you really want to know.</p></div>
+      <div class="step"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="1.3" fill="currentColor"/><circle cx="19" cy="16" r="1.3" fill="currentColor"/><circle cx="5" cy="16" r="1.3" fill="currentColor"/></svg></span><small>And then</small><h3>The circle</h3><p>With Rav Frenkel, the men share what the class means to them personally. That is where much of the growth happens. Nobody has to speak.</p></div>
+    </div>
+    <div class="when"><div><small>How long</small><b>Six Sundays</b></div><div><small>Starting</small><b>January 3</b></div><div><small>Time</small><b>2:00 pm Eastern · 9:00 pm Israel</b></div></div>
+  </div>
+  <p class="near">Near Lakewood? Sit in the circle in person, with Shimshy Genuth. <a class="pill" href="lakewood/">See the Lakewood page →</a></p>
+</div></section>
 
-    <section class="how" id="how"><div class="wrap narrow centered"><p class="kicker">The rhythm of the evening</p><h2>How a class works</h2><p class="section-lead">Rav Frenkel teaches for an hour, live on Zoom, and takes questions. Then comes the circle, with Rav Frenkel: the men share what the class means to them personally. That is where much of the growth happens. Nobody has to speak. If you live near Lakewood, you can sit in the circle in person, with Shimshy Genuth: <a href="lakewood/">see the Lakewood page</a>.</p><div class="how-steps"><div><b>01</b><strong>Teaching</strong><span>One hour with Rav Frenkel</span></div><div><b>02</b><strong>Questions</strong><span>Ask what you really want to know</span></div><div><b>03</b><strong>The circle</strong><span>Share what it means to you, with Rav Frenkel</span></div></div></div></section>
-
-    <section class="price" id="price"><div class="wrap centered"><p class="kicker">The price</p><h2>The first class is free.</h2><div class="price-grid"><div><small>Class 1</small><b>Free</b><span>Sunday, January 3. Come and see if it is for you.</span></div><div><small>Classes 2–6 and the circle</small><b>$350</b><span>Early-bird: <strong>$300</strong> if you sign up within 24 hours of the first class. <a href="https://secure.cardcom.solutions/EA/EA5/tzWnP5UL0GcCEAl0Yyjw" target="_blank" rel="noopener">Pay for the course here</a>.</span></div></div><p class="kind">If the price is the only thing keeping you away, <a href="https://wa.me/972587613153">write to Rav Frenkel on WhatsApp</a>. No one is turned away.</p><a class="btn" href="https://tally.so/r/q5dqRk">Reserve my place</a></div></section>
-
-    <section class="about" id="about"><div class="wrap about-grid"><figure><img src="assets/rav-yisrael-frenkel.jpg" alt="Rav Yisrael Frenkel smiling in front of the Aron Kodesh"></figure><div><p class="kicker">About the teacher</p><h2>Rav Yisrael Frenkel</h2><p>Rav Yisrael Frenkel is the Rav of Kehilat Chaverim in Yerushalayim. He has prepared chassanim for marriage for many years, and works with men and couples on marriage, intimacy and emotional health.</p><p>The same course for young women, The Love You're Meant to Build, has run in Yerushalayim and is running now in America.</p></div></div></section>
-
-    <section class="closing"><div class="wrap centered"><p class="kicker">Starts Sunday, January 3</p><h2>Reserve your place.</h2><p>Six Sundays, starting January 3, 2027, at 2:00 pm Eastern (9:00 pm Israel). The first class is free.</p><a class="btn light" href="https://tally.so/r/q5dqRk">Reserve my place</a><p class="ask-line">A question about dating, marriage or intimacy? <a href="/questions/">Ask it, without giving your name →</a></p></div></section>
-  </main>
-  <footer><div class="wrap footer-grid"><div><img src="assets/yisrael-frenkel-wordmark.png" alt="Yisrael Frenkel"><p>Rav Yisrael Frenkel · yisraelfrenkel.com</p></div><p>WhatsApp<br><a href="https://wa.me/972587613153">+972-58-761-3153</a></p></div></footer>
+<section class="price" id="price"><div class="wrap center">
+  <span class="label">The price</span>
+  <h2>The first class is <em>free.</em></h2>
+  <div class="price-grid">
+    <div class="pr"><small>Class 1</small><b>Free</b><p>Come and see if it is for you.</p></div>
+    <div class="pr"><small>Classes 2–6 and the circle</small><b>$350</b><p>Early-bird: <strong>$300</strong> if you sign up within 24 hours of the first class.</p><a class="pill" href="https://secure.cardcom.solutions/EA/EA5/tzWnP5UL0GcCEAl0Yyjw" target="_blank" rel="noopener">Pay for the course →</a></div>
+  </div>
+  <p class="kind">If the price is the only thing keeping you away, <a href="https://wa.me/972587613153">write to Rav Frenkel on WhatsApp</a>. No one is turned away.</p>
+  <a class="btn" href="https://tally.so/r/q5dqRk">Reserve my place</a>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <p class="askq">A question about dating, marriage or intimacy?</p>
+  <a class="pill" href="/questions/">Ask it, without giving your name →</a>
+  <div class="flinks"><a class="pill" href="https://wa.me/972587613153">WhatsApp Yisrael Frenkel</a><a class="pill" href="mailto:Yisrael@YisraelFrenkel.com">Email Yisrael Frenkel</a><a class="pill" href="https://yisraelfrenkel.com/">YisraelFrenkel.com</a></div>
+  <img class="mark" src="assets/yisrael-frenkel-wordmark.png" alt="Yisrael Frenkel">
+  <small>© 2026 Yisrael Frenkel · The Marriage You're Meant to Build</small>
+</div></footer>
 </body></html>
