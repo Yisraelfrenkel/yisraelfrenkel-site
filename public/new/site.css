@@ -199,3 +199,4 @@ section.addict{background:linear-gradient(135deg,var(--forest),var(--forest-2));
 .road li.end .wi{width:112px;height:112px;margin-top:-9px}.road li.end .wi svg{width:62px;height:62px}
 @media(max-width:900px){.road .wi,.road li.end .wi{width:76px;height:76px;margin:0}.road .wi svg,.road li.end .wi svg{width:42px;height:42px}.road:before{top:20px}}
 .ck-tiles b{white-space:nowrap;font-size:clamp(30px,3.2vw,42px)}
+.duo{max-width:860px;margin-inline:auto}
