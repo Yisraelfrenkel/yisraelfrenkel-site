@@ -216,3 +216,46 @@ section.addict{background:linear-gradient(135deg,var(--forest),var(--forest-2));
 .ck-chain .wi{width:64px;height:64px;margin:0;background:var(--wine-2);border-color:var(--gold-2);color:var(--gold-2)}.ck-chain .wi:before{border-color:rgba(233,207,151,.3)}.ck-chain .wi svg{width:36px;height:36px}
 .ck-chain h3{font-size:clamp(24px,2.4vw,30px);color:#fff;margin-bottom:4px}.ck-chain p{font:400 19px/1.45 var(--serif);color:#ecdccd}
 @media(max-width:900px){.ck-together .wrap{grid-template-columns:1fr}.ck-together figure{min-height:0;aspect-ratio:16/9}}
+/* long text sections */
+.essay{max-width:900px;margin:26px auto 0;background:var(--paper);border:1px solid var(--gold-2);border-radius:18px;padding:40px clamp(22px,4vw,54px) 32px;position:relative;text-align:left;box-shadow:0 12px 36px rgba(32,43,46,.06)}
+.essay:before{content:"";position:absolute;inset:8px;border:1px solid rgba(192,138,46,.28);border-radius:12px;pointer-events:none}
+.essay .ic{position:absolute;top:-26px;left:50%;transform:translateX(-50%);margin:0;background:#fff8ea}
+.essay .first{font:italic 500 clamp(23px,2.5vw,30px)/1.32 var(--serif);color:var(--forest);text-align:center;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--gold-2)}
+.essay p{font:400 20px/1.6 var(--serif);color:#34423f}
+@media(max-width:640px){.essay p{font-size:18px}}
+.essay{margin-top:48px}
+/* ---------- journey pages: a path of discovery ---------- */
+section.s.forest{background:linear-gradient(180deg,var(--forest),var(--forest-2));color:#f4efe4}
+.s.dark h2{color:#fff}.s.dark h2 em{color:var(--gold-2)}.s.dark .label{color:var(--gold-2)}.s.dark .label:before,.s.dark .label:after{background:var(--gold-2)}
+.s.dark .intro,.s.dark .lead,.s.dark .statement,.s.dark .bigq{color:#f6efe2}.s.dark .cite{color:var(--gold-2)}
+.journey section.s{padding-top:0;padding-bottom:0}
+.mile{display:flex;flex-direction:column;align-items:center;margin:0 auto 20px}
+.mile:before{content:"";height:58px;border-left:2px dashed var(--gold)}
+.mile b{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;border:1px solid var(--gold);background:#fff8ea;font:italic 400 32px var(--serif);color:var(--gold);box-shadow:0 0 0 6px rgba(192,138,46,.12)}
+.mile small{margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.s.dark .mile b{background:transparent;color:var(--gold-2);border-color:var(--gold-2);box-shadow:0 0 0 6px rgba(233,207,151,.12)}.s.dark .mile:before,.s.dark .tail{border-color:var(--gold-2)}.s.dark .mile small{color:var(--gold-2)}
+.tail{height:58px;width:0;margin:34px auto 0;border-left:2px dashed var(--gold)}
+.journey .s h2{font-size:clamp(34px,4.6vw,60px)}
+.partband{position:relative;color:#fff;text-align:center;padding:clamp(70px,10vw,140px) 0;overflow:hidden;background:var(--forest-2)}
+.partband img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.partband:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,30,24,.25),rgba(20,30,24,.62))}
+.partband .wrap{position:relative;z-index:1}
+.partband .pk{display:inline-block;font:italic 400 clamp(22px,2.4vw,30px) var(--serif);color:var(--gold-2);border:1px solid rgba(233,207,151,.7);border-radius:999px;padding:4px 22px;margin-bottom:14px;background:rgba(20,30,24,.35)}
+.partband h2{font-size:clamp(40px,6vw,84px);color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.partband p{font:400 clamp(20px,2.2vw,26px)/1.45 var(--serif);max-width:760px;margin:14px auto 0;color:#f6efe2;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.jmap{background:var(--forest);color:#fff;padding:26px 0 30px;text-align:center}
+.jmap .label{color:var(--gold-2)}.jmap .label:before,.jmap .label:after{background:var(--gold-2)}
+.jmap ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 0;padding:0}
+.jmap a{display:flex;align-items:center;gap:14px;text-align:left;text-decoration:none;border:1px solid rgba(233,207,151,.5);border-radius:14px;padding:14px 18px;height:100%;transition:.2s}
+.jmap a:hover{background:rgba(233,207,151,.12);transform:translateY(-2px)}
+.jmap b{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold-2);font:italic 400 24px var(--serif);color:var(--gold-2)}
+.jmap span{font:500 clamp(19px,1.9vw,23px)/1.2 var(--serif)}.jmap small{display:block;font:700 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);margin-bottom:2px}
+.jbar{position:fixed;left:0;right:0;top:0;height:4px;z-index:40;pointer-events:none}.jbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+@media(max-width:760px){.jmap ol{grid-template-columns:1fr}.mile:before,.tail{height:40px}}
+.s.dark .panel .bigq{color:var(--ink)}.s.dark .panel .cite{color:var(--gold)}
+.s.dark .essay{background:rgba(255,255,255,.05);border-color:rgba(233,207,151,.6);box-shadow:none}.s.dark .essay:before{border-color:rgba(233,207,151,.25)}
+.s.dark .essay .first{color:var(--gold-2);border-color:rgba(233,207,151,.45)}.s.dark .essay p:not(.first){color:#f1e9dc}
+.s.dark .essay .ic{background:var(--forest-2);border-color:var(--gold-2);color:var(--gold-2)}.s.wine.dark .essay .ic{background:var(--wine-2)}
+.s.dark .safety{color:var(--ink)}
+.journey .hero h1{font-size:clamp(40px,5vw,68px)}
+.journey .essay{max-width:940px}
