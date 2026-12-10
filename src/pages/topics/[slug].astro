@@ -91,12 +91,28 @@ const year = new Date().getFullYear();
     form.querySelectorAll<HTMLButtonElement>("button[data-method]").forEach((b) =>
       b.addEventListener("click", () => (method = b.dataset.method || "whatsapp"))
     );
+    const mainBtn = form.querySelector<HTMLButtonElement>('button[data-method="whatsapp"]');
+    const emailBtn = form.querySelector<HTMLButtonElement>('button[data-method="email"]');
+    const nameInput = form.elements.namedItem("name") as HTMLInputElement;
+    const mainLabel = mainBtn ? mainBtn.innerHTML : "";
+    form.querySelectorAll<HTMLInputElement>('input[name="interest"]').forEach((r) =>
+      r.addEventListener("change", () => {
+        const session = r.value === "session" && r.checked;
+        if (mainBtn) mainBtn.innerHTML = session ? "Choose a time" : mainLabel;
+        if (emailBtn) emailBtn.hidden = session;
+        nameInput.required = !session;
+      })
+    );
     form.addEventListener("submit", (e) => {
       e.preventDefault();
+      const wantsSession = (form.elements.namedItem("interest") as RadioNodeList).value === "session";
+      if (wantsSession) {
+        location.href = "/book/";
+        return;
+      }
       const name = (form.elements.namedItem("name") as HTMLInputElement).value.trim();
       if (!name) return;
       const topic = form.dataset.topic || "";
-      const wantsSession = (form.elements.namedItem("interest") as RadioNodeList).value === "session";
       const choice = wantsSession
         ? "I'd like a private session on this topic."
         : "I'm interested in this topic. Send it to me when it's completed.";

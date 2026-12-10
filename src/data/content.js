@@ -4,7 +4,7 @@ export const site = {
     "The Beauty of Human Desire — a free class from Rav Yisrael Frenkel on why good people keep falling, and what their deepest desire is actually reaching for.",
   // The two links that power the whole funnel:
   signupUrl: "https://tally.so/r/7RY1QR",
-  personalSessionUrl: "https://tally.so/r/jarqkJ",
+  personalSessionUrl: "/book/",
   whatsappUrl: "https://chat.whatsapp.com/Ee1YH3IRM06LZ9WB80N73Q",
   // Direct personal contact:
   personalWhatsappUrl: "https://wa.me/972587613153",
