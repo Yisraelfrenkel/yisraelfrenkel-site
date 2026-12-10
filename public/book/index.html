@@ -199,7 +199,7 @@
   var T = {
     en: { title: "Book a session", titleC: "{n}, pick a time", lead: "Choose a day and an hour, on Zoom or in person.",
       leadC: "Choose a day and an hour. You can also move or cancel a session up to 24 hours before it starts.",
-      mine: "Your next sessions", pick: "Available times", pickMove: "Pick the new time", tzIL: "Israel time, with US Eastern time in brackets.", etName: "Eastern",
+      mine: "Your next sessions", pick: "Available times", pickMove: "Pick the new time", tzIL: "Israel time, with US Eastern time in brackets.", etName: "Eastern", tzAway: "Times are shown in your own time zone, with Israel time in brackets.", ilName: "Israel", yours: "your time",
       loading: "Looking at the calendar", none: "No free times in the coming weeks. Please message me.", move: "Move", cancel: "Cancel", tooLate: "Less than 24 hours away: please message me to change it.",
       bookIt: "Book it", request: "Request this time", moveIt: "Move it here", back: "Back", name: "Your name", phone: "WhatsApp number (with country code)", email: "Email (optional)", note: "Anything you'd like me to know (optional)",
       okBook: "Booked! A confirmation with all the details is on its way to you.", okNew: "Thank you! The time is held for you. I'll be in touch on WhatsApp to confirm.", okMove: "Done, the session is moved. A confirmation is on its way.", okCancel: "The session is cancelled.",
@@ -208,7 +208,7 @@
       how: "How would you like to meet?", zoom: "Zoom", inPerson: "In person", morning: "Morning", afternoon: "Afternoon", evening: "Evening" },
     he: { title: "קביעת פגישה", titleC: "{n}, בחר/י זמן", lead: "בחרו יום ושעה, בזום או פנים אל פנים.",
       leadC: "בחר/י יום ושעה. אפשר גם להזיז או לבטל פגישה עד 24 שעות לפני שהיא מתחילה.",
-      mine: "הפגישות הבאות שלך", pick: "זמנים פנויים", pickMove: "בחר/י את הזמן החדש", tzIL: "שעון ישראל, ובסוגריים שעון החוף המזרחי בארה״ב.", etName: "ניו יורק",
+      mine: "הפגישות הבאות שלך", pick: "זמנים פנויים", pickMove: "בחר/י את הזמן החדש", tzIL: "שעון ישראל, ובסוגריים שעון החוף המזרחי בארה״ב.", etName: "ניו יורק", tzAway: "השעות מוצגות לפי השעון המקומי שלך, ובסוגריים שעון ישראל.", ilName: "ישראל", yours: "לפי השעון שלך",
       loading: "בודק ביומן", none: "אין זמנים פנויים בשבועות הקרובים. אשמח שתכתבו לי.", move: "להזיז", cancel: "לבטל", tooLate: "פחות מ-24 שעות: כדי לשנות, כתבו לי.",
       bookIt: "לקבוע", request: "לבקש את הזמן הזה", moveIt: "להזיז לכאן", back: "חזרה", name: "שם", phone: "מספר וואטסאפ", email: "אימייל (לא חובה)", note: "משהו שחשוב לך שאדע (לא חובה)",
       okBook: "נקבע! אישור עם כל הפרטים בדרך אליך.", okNew: "תודה! הזמן שמור עבורך. אחזור אליך בוואטסאפ לאישור.", okMove: "הפגישה הוזזה. אישור בדרך אליך.", okCancel: "הפגישה בוטלה.",
@@ -224,8 +224,16 @@
   function hm(iso, zone) { return new Intl.DateTimeFormat(loc(), { timeZone: zone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso)); }
   function et(iso) { return "\u2066" + new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }).format(new Date(iso)) + "\u2069"; }
   function etPart(iso) { return "(" + et(iso) + " " + t("etName") + ")"; }
+  // Visitors outside Israel (e.g. America) see THEIR OWN time big, with Israel time in brackets; visitors in Israel see Israel time with US Eastern in brackets.
+  var MY = (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || TZ; } catch (e) { return TZ; } })();
+  var AWAY = !/^Asia\/(Jerusalem|Tel_Aviv|Hebron|Gaza)$/.test(MY);
+  function myTime(iso) { return "\u2066" + new Intl.DateTimeFormat(lang === "he" ? "he-IL" : "en-US", { timeZone: MY, hour: "numeric", minute: "2-digit" }).format(new Date(iso)) + "\u2069"; }
+  function bigTime(iso) { return AWAY ? myTime(iso) : hm(iso, TZ); }
+  function subTime(iso) { return AWAY ? "(" + "\u2066" + hm(iso, TZ) + "\u2069 " + t("ilName") + ")" : etPart(iso); }
+  function hourAt(iso) { return parseInt(new Intl.DateTimeFormat("en-GB", { timeZone: AWAY ? MY : TZ, hour: "2-digit", hourCycle: "h23" }).format(new Date(iso)), 10); }
+  function dayFmt(iso, opts) { return new Intl.DateTimeFormat(loc(), Object.assign({ timeZone: AWAY ? MY : TZ }, opts)).format(new Date(iso)); }
   function dateLong(iso) { return fmtDay(iso, { weekday: "long", day: "numeric", month: "long" }); }
-  function whenLong(iso) { return dateLong(iso) + " " + t("at") + " " + hm(iso, TZ) + " " + etPart(iso); }
+  function whenLong(iso) { return AWAY ? dayFmt(iso, { weekday: "long", day: "numeric", month: "long" }) + " " + t("at") + " " + myTime(iso) + " " + t("yours") + " " + subTime(iso) : dateLong(iso) + " " + t("at") + " " + hm(iso, TZ) + " " + etPart(iso); }
   function howText(m) { return m === "in_person" ? t("inPerson") : t("zoom"); }
   function show(id, on) { $(id).hidden = !on; }
   var STARS = [[22,6,4,1],[8,10,2,.7],[37,3,3,.85],[30,12,2,.6],[14,2,2,.8],[44,10,3,.75],[3,3,2,.55],[26,0,2,.65],[18,12,3,.9],[40,14,2,.5]];
@@ -239,7 +247,7 @@
     $("lead").textContent = c ? t("leadC") : t("lead");
     $("mineTitle").textContent = t("mine");
     $("pickTitle").textContent = state.mode === "move" ? t("pickMove") : t("pick");
-    $("tzNote").textContent = t("tzIL");
+    $("tzNote").textContent = AWAY ? t("tzAway") : t("tzIL");
     $("lName").textContent = t("name"); $("lPhone").textContent = t("phone"); $("lEmail").textContent = t("email"); $("lNote").textContent = t("note");
     $("lMode").textContent = t("how"); $("lZoom").textContent = t("zoom"); $("lIn").textContent = t("inPerson");
     $("backBtn").textContent = t("back"); $("help").textContent = t("help");
@@ -307,15 +315,15 @@
     var box = $("slots"); box.innerHTML = ""; var d = state.data.days.filter(function (x) { return x.date === state.day; })[0]; if (!d) return;
     var parts = [["morning", "m", function (h) { return h < 12; }], ["afternoon", "a", function (h) { return h >= 12 && h < 17; }], ["evening", "e", function (h) { return h >= 17; }]];
     parts.forEach(function (p) {
-      var list = d.slots.filter(function (s) { return p[2](hourOf(s.start)); }); if (!list.length) return;
+      var list = d.slots.filter(function (s) { return p[2](hourAt(s.utc)); }); if (!list.length) return;
       var wrap = document.createElement("div"); wrap.className = "part";
       var h = document.createElement("h3"); h.textContent = t(p[0]); wrap.appendChild(h);
       var g = document.createElement("div"); g.className = "grid";
       list.forEach(function (s) {
-        var b = document.createElement("button"); b.type = "button"; b.className = "slot " + (p[1] === "e" && hourOf(s.start) >= 20 ? "n" : p[1]);
+        var b = document.createElement("button"); b.type = "button"; b.className = "slot " + (p[1] === "e" && hourAt(s.utc) >= 20 ? "n" : p[1]);
         b.setAttribute("aria-pressed", state.slot && state.slot.start === s.start ? "true" : "false");
-        b.textContent = hm(s.utc, TZ);
-        var sm = document.createElement("small"); sm.textContent = etPart(s.utc); b.appendChild(sm);
+        b.textContent = bigTime(s.utc);
+        var sm = document.createElement("small"); sm.textContent = subTime(s.utc); b.appendChild(sm);
         b.onclick = function () { state.slot = s; renderSlots(); renderConfirm(); if (!state.data.client && state.mode === "book") setTimeout(function () { $("confirm").scrollIntoView({ behavior: "smooth", block: "start" }); }, 50); };
         g.appendChild(b);
       });
@@ -328,8 +336,8 @@
     $("confirm").classList.toggle("form", isNew && !moving); $("confirm").classList.toggle("compact", !(isNew && !moving)); $("confirm").classList.toggle("moving", moving);
     $("whenText").innerHTML = ""; var compact = !(isNew && !moving), iso = state.slot.utc;
     var how = (moving ? howText(state.moving.mode) : howText(state.how)) + " · " + (moving ? state.moving.minutes : state.data.minutes) + " " + t("min");
-    $("whenText").appendChild(document.createTextNode(compact ? fmtDay(iso, { weekday: "short", day: "numeric", month: "short" }) + " · " + hm(iso, TZ) : whenLong(iso)));
-    var sm = document.createElement("small"); sm.textContent = compact ? etPart(iso) + (moving ? " · " + how : "") : how; $("whenText").appendChild(sm);
+    $("whenText").appendChild(document.createTextNode(compact ? dayFmt(iso, { weekday: "short", day: "numeric", month: "short" }) + " · " + bigTime(iso) + (AWAY ? " " + t("yours") : "") : whenLong(iso)));
+    var sm = document.createElement("small"); sm.textContent = compact ? subTime(iso) + (moving ? " · " + how : "") : how; $("whenText").appendChild(sm);
     show("modeBox", !moving);
     show("newFields", isNew && !moving); show("err", false);
     $("goBtn").textContent = moving ? t("moveIt") : (isNew ? t("request") : t("bookIt"));
