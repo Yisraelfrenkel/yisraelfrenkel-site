@@ -259,3 +259,4 @@ section.s.forest{background:linear-gradient(180deg,var(--forest),var(--forest-2)
 .s.dark .safety{color:var(--ink)}
 .journey .hero h1{font-size:clamp(40px,5vw,68px)}
 .journey .essay{max-width:940px}
+.flexdoors.five>*{flex:0 1 calc(33.333% - 11px)}@media(max-width:900px){.flexdoors.five>*{flex-basis:calc(50% - 8px)}}@media(max-width:640px){.flexdoors.five>*{flex-basis:100%}}
