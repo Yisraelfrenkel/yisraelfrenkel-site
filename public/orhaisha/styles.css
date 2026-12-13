@@ -20,3 +20,6 @@
 
 .hero-art{aspect-ratio:auto;width:100%;max-width:560px;margin:0 auto}.hero-art img{display:block;width:100%;height:auto}
 @media(max-width:560px){.hero-art{max-width:100%}}
+
+/* site strip: back to yisraelfrenkel.com and About Yisrael */
+.sitebar{background:var(--plum);font:500 14px/1 var(--serif);letter-spacing:.01em}.sitebar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:40px}.sitebar span{display:flex;gap:24px}.sitebar a{color:#f6efe2;text-decoration:none;padding:10px 0}.sitebar a:hover{color:var(--gold)}@media(max-width:640px){.sitebar{font-size:13px}.sitebar .sb-more{display:none}}
