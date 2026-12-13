@@ -30,6 +30,7 @@ h2{font-size:clamp(36px,4.6vw,60px)}h2 em,h1 em{font-style:italic;color:var(--go
 .btn:hover{background:var(--forest-2);transform:translateY(-2px)}.btn.small{min-height:42px;padding:0 20px;font-size:13px;box-shadow:none}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid var(--gold);border-radius:999px;text-decoration:none;font-size:14px;font-weight:600;color:var(--forest);background:var(--paper)}
 .pill:hover{background:var(--gold);color:#fff}
+.sitebar{background:var(--forest);font:500 14px/1 var(--serif);letter-spacing:.01em}.sitebar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:40px}.sitebar span{display:flex;gap:24px}.sitebar a{color:#f6efe2;text-decoration:none;padding:10px 0}.sitebar a:hover{color:var(--gold-2)}@media(max-width:640px){.sitebar{font-size:13px}.sitebar .sb-more{display:none}}
 /* header */
 header{position:sticky;top:0;z-index:20;background:rgba(251,247,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{height:72px;display:flex;align-items:center;gap:20px}.nav .mark img{width:150px}
@@ -128,8 +129,9 @@ footer small{font-size:13px;color:#b9c7bd}
 </style>
 </head>
 <body>
+<div class="sitebar"><div class="wrap"><a href="/">← YisraelFrenkel.com</a><span><a href="/about">About Yisrael</a><a class="sb-more" href="/#marriage">Courses and topics</a></span></div></div>
 <header><div class="wrap nav">
-  <a class="mark" href="#top" aria-label="Yisrael Frenkel"><img src="assets/yisrael-frenkel-wordmark.png" alt="Yisrael Frenkel"></a>
+  <a class="mark" href="/" aria-label="Yisrael Frenkel, home"><img src="assets/yisrael-frenkel-wordmark.png" alt="Yisrael Frenkel"></a>
   <nav aria-label="Main"><a href="#classes">The classes</a><a href="#teacher">Your teacher</a><a href="#how">How it works</a><a href="#price">The price</a></nav>
   <a class="btn small" href="https://tally.so/r/q5dqRk">Reserve my place</a>
 </div></header>
@@ -228,7 +230,7 @@ footer small{font-size:13px;color:#b9c7bd}
 <footer><div class="wrap">
   <p class="askq">A question about dating, marriage or intimacy?</p>
   <a class="pill" href="/questions/">Ask it, without giving your name →</a>
-  <div class="flinks"><a class="pill" href="https://wa.me/972587613153">WhatsApp Yisrael Frenkel</a><a class="pill" href="mailto:Yisrael@YisraelFrenkel.com">Email Yisrael Frenkel</a><a class="pill" href="https://yisraelfrenkel.com/">YisraelFrenkel.com</a></div>
+  <div class="flinks"><a class="pill" href="https://wa.me/972587613153">WhatsApp Yisrael Frenkel</a><a class="pill" href="mailto:Yisrael@YisraelFrenkel.com">Email Yisrael Frenkel</a><a class="pill" href="/about">About Yisrael</a><a class="pill" href="/">YisraelFrenkel.com</a></div>
   <img class="mark" src="assets/yisrael-frenkel-wordmark.png" alt="Yisrael Frenkel">
   <small>© 2026 Yisrael Frenkel · The Marriage You're Meant to Build</small>
 </div></footer>

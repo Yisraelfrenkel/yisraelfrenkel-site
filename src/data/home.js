@@ -28,7 +28,7 @@ export const homeHero = {
 };
 
 export const homeNav = [
-  { label: "Topics", href: "/#topics" },
+  { label: "Topics", href: "/#marriage" },
   { label: "About", href: "/about" },
   { label: "Free class", href: "/beauty-of-human-desire" },
 ];
