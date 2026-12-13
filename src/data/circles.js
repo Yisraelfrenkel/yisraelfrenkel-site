@@ -31,7 +31,7 @@ export const circles = [
     photo: '/orhaisha/circles/toms-river.jpg', // sent 2026-11-20
     about: "Rivki Genuth is a trained marriage and intimacy coach. With four years of training in the mental health field and two years coaching couples, she brings the wisdom of a woman and a mother of grown children into her work. After years of discovering her purpose as a Jewish woman, she now shares what she has learned, so that no young woman, no veteran married woman, and no couple should have to struggle with questions our beautiful Torah has always spoken about and answered.", // approved by her 2026-11-19 (our suggested rewrite)
     signupLink: 'https://tally.so/r/rDOxZ5', // where she reserves a place at the free first class (a form), e.g. "https://tally.so/r/..."
-    payLink: null,   // her Stripe payment link for Classes 2–6, e.g. "https://buy.stripe.com/..."
+    payLink: 'https://buy.stripe.com/5kQdR9ft98l67gM9GBcZa00',   // her Stripe payment link for Classes 2–6, e.g. "https://buy.stripe.com/..."
     ready: false,
   },
   {
@@ -46,7 +46,7 @@ export const circles = [
       "Her approach is warm, compassionate and intuitive, and women feel seen, heard and understood with her. She believes that a deeper connection with ourselves, the Torah and Hashem is the foundation for confidence, self-trust and healthy, meaningful relationships.",
     ],
     signupLink: 'https://tally.so/r/Gep2ZQ',
-    payLink: null,
+    payLink: 'https://buy.stripe.com/00wfZhcgXfNy1Ws7ytcZa01',
     ready: false,
   },
   {
