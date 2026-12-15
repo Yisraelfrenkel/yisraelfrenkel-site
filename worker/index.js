@@ -367,8 +367,8 @@ export class CourseSignups extends DurableObject {
     return this.#rows("SELECT value FROM settings WHERE key = ?", key)[0]?.value ?? null;
   }
   add(course, data) {
-    const count = this.#rows("SELECT COUNT(*) AS n FROM signups")[0].n;
-    if (count > 5000) return { error: "Sign-up is closed. Please write to us.", status: 503 };
+    const count = this.#rows("SELECT COUNT(*) AS n FROM signups WHERE course = ?", course)[0].n;
+    if (count > 3000) return { error: "Sign-up is closed. Please write to us.", status: 503 };
     const id = crypto.randomUUID();
     this.#rows(
       "INSERT INTO signups (id, course, created_at, data) VALUES (?, ?, ?, ?)",
@@ -382,6 +382,19 @@ export class CourseSignups extends DurableObject {
     if (!row.paid_at)
       this.#rows("UPDATE signups SET paid_at = ? WHERE id = ?", new Date().toISOString(), id);
     return { ok: true };
+  }
+  // The key CardCom must show when it reports a payment. Set with the list token.
+  async setHook(token, key) {
+    const salt = this.#setting("salt");
+    if (!salt || token.length < 24 || !sameString(await hash(token, salt), this.#setting("hash") ?? ""))
+      return { error: "Not allowed.", status: 403 };
+    if (key.length < 24) return { error: "Key too short.", status: 400 };
+    this.#rows("INSERT OR REPLACE INTO settings (key, value) VALUES ('hookhash', ?)", await hash(key, salt));
+    return { ok: true };
+  }
+  async hookOk(key) {
+    const salt = this.#setting("salt"), want = this.#setting("hookhash");
+    return !!salt && !!want && key.length >= 24 && sameString(await hash(key, salt), want);
   }
   async list(course, token) {
     if (token.length < 24) return { error: "Not allowed.", status: 403 };
@@ -404,8 +417,40 @@ export class CourseSignups extends DurableObject {
 }
 
 const COURSES = new Set(["or-hayichud"]);
+// Courses paid on a CardCom page with no sign-up form before it. Their thank-you
+// page says "someone landed here", and CardCom itself can report the payment.
+const PAY_COURSES = new Set(["orhaisha-zoom", "mens-course"]);
+
+async function payRoute(request, env, url, course, action) {
+  const store = env.COURSES.get(env.COURSES.idFromName("main"));
+  if (action === "hook") {
+    // CardCom calls this itself after a payment, with the details as fields.
+    const fields = {};
+    for (const [k, v] of url.searchParams) if (k !== "k") fields[clean(k, 40)] = clean(v, 200);
+    if (request.method === "POST") {
+      const type = request.headers.get("content-type") ?? "";
+      const body = type.includes("json")
+        ? await request.json().catch(() => ({}))
+        : Object.fromEntries(await request.formData().catch(() => new FormData()));
+      for (const [k, v] of Object.entries(body).slice(0, 60))
+        if (typeof v !== "object") fields[clean(k, 40)] = clean(String(v), 200);
+    }
+    if (!(await store.hookOk(clean(url.searchParams.get("k"), 200)))) return json({ error: "Not allowed." }, 403);
+    await store.add(course, { source: "cardcom", fields });
+    return new Response("OK");
+  }
+  if (request.method !== "POST") return json({ error: "Not found." }, 404);
+  const body = await request.json().catch(() => ({}));
+  if (action === "landed")
+    return reply(await store.add(course, { source: "page", query: clean(body.query, 1500) }));
+  if (action === "sethook") return reply(await store.setHook(clean(body.token, 200), clean(body.key, 200)));
+  if (action === "list") return reply(await store.list(course, clean(body.token, 200)));
+  return json({ error: "Not found." }, 404);
+}
 
 async function courseRoute(request, env, url) {
+  const p = url.pathname.match(/^\/api\/course\/([a-z-]+)\/(landed|hook|sethook|list)$/);
+  if (p && PAY_COURSES.has(p[1])) return payRoute(request, env, url, p[1], p[2]);
   const m = url.pathname.match(/^\/api\/course\/([a-z-]+)\/(signup|paid|list)$/);
   if (!m || !COURSES.has(m[1]) || request.method !== "POST")
     return json({ error: "Not found." }, 404);

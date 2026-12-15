@@ -157,4 +157,8 @@ footer small{font-size:13px;color:#b9c7bd}
 <div class="links"><a href="https://tally.so/r/q5dqRk">Sign up: Zoom</a><a href="https://tally.so/r/Nq6xob">Sign up: Lakewood circle</a></div>
 <p class="small">Questions? <a href="https://wa.me/972587613153">Message Rav Frenkel on WhatsApp</a></p>
 </div></div></section></main>
+<script>
+(async()=>{try{if(sessionStorage.getItem("paid-noted"))return;sessionStorage.setItem("paid-noted","1")}catch(_){}
+for(let i=0;i<3;i++){try{const r=await fetch("/api/course/mens-course/landed",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({query:location.search.slice(1)})});if(r.ok)break}catch(_){}await new Promise(r=>setTimeout(r,1500))}})();
+</script>
 </body></html>
