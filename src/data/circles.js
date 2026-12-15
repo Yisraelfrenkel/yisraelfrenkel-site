@@ -10,7 +10,7 @@
 export const course = {
   // The recording of this cohort's own first class (YouTube id), shown on the first-class pages.
   // Until it exists those pages show a blank where the video goes.
-  firstClassYoutubeId: null,
+  firstClassYoutubeId: '8eLTRWy217Y', // America (Zoom) Class 1, 2026-12-15, unlisted
   schedule: "Six Monday evenings at 7:00 pm Eastern (New York time): December 14, 21 and 28, January 4, 11 and 18", // decided 2026-11-23
   // The six dates as short chips, and the evening's clock (Eastern), shown in "How a class works".
   dates: ['Dec 14', 'Dec 21', 'Dec 28', 'Jan 4', 'Jan 11', 'Jan 18'],
