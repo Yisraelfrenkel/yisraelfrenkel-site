@@ -435,8 +435,10 @@ async function payRoute(request, env, url, course, action) {
       for (const [k, v] of Object.entries(body).slice(0, 60))
         if (typeof v !== "object") fields[clean(k, 40)] = clean(String(v), 200);
     }
-    if (!(await store.hookOk(clean(url.searchParams.get("k"), 200)))) return json({ error: "Not allowed." }, 403);
-    await store.add(course, { source: "cardcom", fields });
+    // No key is asked for: CardCom's page settings take a plain address. A report is a
+    // notice to check in CardCom, not proof of payment; "keyed" says whether a key came with it.
+    const keyed = await store.hookOk(clean(url.searchParams.get("k"), 200));
+    await store.add(course, { source: "cardcom", keyed, fields });
     return new Response("OK");
   }
   if (request.method !== "POST") return json({ error: "Not found." }, 404);
