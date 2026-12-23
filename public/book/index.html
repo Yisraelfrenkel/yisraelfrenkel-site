@@ -51,7 +51,7 @@
     /* already booked? (public page) */
     .change { border: 1px solid var(--line2); border-radius: 20px; padding: 18px 20px 20px; background: rgba(188,194,230,.05); }
     .change h2 { font-size: 22px; }
-    .change .note { color: var(--ink2); margin: 0 0 14px; max-width: 36em; }
+    .change .note { color: var(--ink2); margin: 0; max-width: 36em; }
     a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 
     /* your sessions */
@@ -137,7 +137,7 @@
     .msg.err { background: var(--err-bg); color: var(--err-ink); }
 
     footer { text-align: center; color: var(--ink3); font-size: 15px; padding: 10px 0 110px; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='390' height='90'><circle cx='10' cy='14' r='0.8' fill='%23e4e7ff' fill-opacity='0.51'/><circle cx='301' cy='41' r='1.2' fill='%23e4e7ff' fill-opacity='0.28'/><circle cx='371' cy='72' r='1.2' fill='%23e4e7ff' fill-opacity='0.63'/><circle cx='37' cy='55' r='0.55' fill='%23e4e7ff' fill-opacity='0.37'/><circle cx='338' cy='13' r='0.8' fill='%23e4e7ff' fill-opacity='0.38'/><circle cx='322' cy='25' r='0.55' fill='%23e4e7ff' fill-opacity='0.39'/><circle cx='342' cy='61' r='0.55' fill='%23e4e7ff' fill-opacity='0.32'/><circle cx='184' cy='67' r='1.2' fill='%23e4e7ff' fill-opacity='0.56'/><circle cx='176' cy='60' r='0.55' fill='%23e4e7ff' fill-opacity='0.48'/><circle cx='159' cy='33' r='1.2' fill='%23e4e7ff' fill-opacity='0.38'/><circle cx='225' cy='39' r='0.55' fill='%23e4e7ff' fill-opacity='0.63'/><circle cx='310' cy='35' r='0.8' fill='%23e4e7ff' fill-opacity='0.33'/><circle cx='40' cy='68' r='1.2' fill='%23e4e7ff' fill-opacity='0.69'/><circle cx='26' cy='54' r='1.2' fill='%23e4e7ff' fill-opacity='0.70'/></svg>") center bottom 8px / 390px 90px no-repeat; }
-    footer a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: var(--ink3); }
+    footer { display: flex; flex-direction: column; align-items: center; gap: 12px; }
     [hidden] { display: none !important; }
     @media (max-width: 560px) {
       h1 { margin-top: 30px; }
@@ -165,7 +165,6 @@
     <section id="changeBox" class="change" hidden>
       <h2 id="chTitle"></h2>
       <p class="note" id="chText"></p>
-      <a class="btn" id="chWa" href="https://wa.me/972587613153" target="_blank" rel="noopener"></a>
     </section>
     <section id="mine" hidden>
       <h2 id="mineTitle"></h2>
@@ -200,7 +199,7 @@
     </section>
     <p class="msg ok" id="done" hidden></p>
   </main>
-  <footer><span id="help"></span> <a href="https://wa.me/972587613153" dir="ltr">+972-58-761-3153</a></footer>
+  <footer><span id="help"></span><a class="btn" id="helpWa" href="https://wa.me/972587613153" target="_blank" rel="noopener"></a></footer>
 
 <script>
 (function () {
@@ -216,11 +215,11 @@
       loading: "Looking at the calendar", none: "No free times in the coming weeks. Please message me.", move: "Change the time", cancel: "Cancel",
       mineNote: "Need a different time? Press “Change the time” and pick a new one (up to 24 hours before).",
       chTitle: "Already booked? Need to change it?", chWa: "Message me on WhatsApp", chWaText: "Hi, I need to change my appointment.",
-      chText: "Please don’t book a second time. Open the personal link in your confirmation message: it has a “Change the time” button. Can’t find it? Message me and I’ll change it for you.", tooLate: "Less than 24 hours away: please message me to change it.",
+      chText: "Please don’t book a second time. Open the personal link in your confirmation message: it has a “Change the time” button.", tooLate: "Less than 24 hours away: please message me to change it.",
       bookIt: "Book it", request: "Request this time", moveIt: "Move it here", back: "Back", name: "Your name", phone: "WhatsApp number (with country code)", email: "Email (optional)", note: "Anything you'd like me to know (optional)",
       okBook: "Booked! A confirmation with all the details is on its way to you.", okNew: "Thank you! The time is held for you. I'll be in touch on WhatsApp to confirm.", okMove: "Done, the session is moved. A confirmation is on its way.", okCancel: "The session is cancelled.",
       cancelQ: "Cancel the session on {w}?", taken: "Someone just took that time. Please pick another.", tooLateErr: "That session is less than 24 hours away now. Please message me.", unknown: "This link doesn't work any more. Please message me for a new one.",
-      tooMany: "You already have a time waiting to be confirmed. I'll be in touch soon.", needNP: "Please write your name and WhatsApp number.", fail: "Something went wrong. Please try again, or message me.", help: "Questions? Message me:", at: "at", min: "min",
+      tooMany: "You already have a time waiting to be confirmed. I'll be in touch soon.", needNP: "Please write your name and WhatsApp number.", fail: "Something went wrong. Please try again, or message me.", help: "Questions?", at: "at", min: "min",
       how: "How would you like to meet?", zoom: "Zoom", inPerson: "In person", morning: "Morning", afternoon: "Afternoon", evening: "Evening" },
     he: { title: "קביעת פגישה", titleC: "{n}, בחר/י זמן", lead: "בחרו יום ושעה, בזום או פנים אל פנים.",
       leadC: "בחר/י יום ושעה. אפשר גם להזיז או לבטל פגישה עד 24 שעות לפני שהיא מתחילה.",
@@ -228,11 +227,11 @@
       loading: "בודק ביומן", none: "אין זמנים פנויים בשבועות הקרובים. אשמח שתכתבו לי.", move: "לשנות את הזמן", cancel: "לבטל",
       mineNote: "צריכים זמן אחר? לחצו \"לשנות את הזמן\" ובחרו זמן חדש (עד 24 שעות לפני).",
       chTitle: "כבר קבעתם? צריכים לשנות?", chWa: "לכתוב לי בוואטסאפ", chWaText: "שלום, אני צריך/ה לשנות את הפגישה שלי.",
-      chText: "אין צורך לקבוע פעם נוספת. פתחו את הקישור האישי שבהודעת האישור: יש בו כפתור \"לשנות את הזמן\". לא מוצאים אותו? כתבו לי ואשנה עבורכם.", tooLate: "פחות מ-24 שעות: כדי לשנות, כתבו לי.",
+      chText: "אין צורך לקבוע פעם נוספת. פתחו את הקישור האישי שבהודעת האישור: יש בו כפתור \"לשנות את הזמן\".", tooLate: "פחות מ-24 שעות: כדי לשנות, כתבו לי.",
       bookIt: "לקבוע", request: "לבקש את הזמן הזה", moveIt: "להזיז לכאן", back: "חזרה", name: "שם", phone: "מספר וואטסאפ", email: "אימייל (לא חובה)", note: "משהו שחשוב לך שאדע (לא חובה)",
       okBook: "נקבע! אישור עם כל הפרטים בדרך אליך.", okNew: "תודה! הזמן שמור עבורך. אחזור אליך בוואטסאפ לאישור.", okMove: "הפגישה הוזזה. אישור בדרך אליך.", okCancel: "הפגישה בוטלה.",
       cancelQ: "לבטל את הפגישה ב{w}?", taken: "מישהו בדיוק תפס את הזמן הזה. בחרו זמן אחר.", tooLateErr: "הפגישה בעוד פחות מ-24 שעות. כתבו לי.", unknown: "הקישור הזה כבר לא פעיל. כתבו לי ואשלח חדש.",
-      tooMany: "כבר יש זמן שמחכה לאישור. אחזור אליך בקרוב.", needNP: "נא לכתוב שם ומספר וואטסאפ.", fail: "משהו השתבש. נסו שוב, או כתבו לי.", help: "שאלות? כתבו לי:", at: "בשעה", min: "דק׳",
+      tooMany: "כבר יש זמן שמחכה לאישור. אחזור אליך בקרוב.", needNP: "נא לכתוב שם ומספר וואטסאפ.", fail: "משהו השתבש. נסו שוב, או כתבו לי.", help: "שאלות?", at: "בשעה", min: "דק׳",
       how: "איך נוח לך להיפגש?", zoom: "בזום", inPerson: "פנים אל פנים", morning: "בוקר", afternoon: "צהריים", evening: "ערב" }
   };
   var lang = (params.get("lang") === "he") ? "he" : "en";
@@ -265,8 +264,7 @@
     $("title").textContent = c ? t("titleC", { n: c.greeting }) : t("title");
     $("lead").textContent = c ? t("leadC") : t("lead");
     $("mineTitle").textContent = t("mine"); $("mineNote").textContent = t("mineNote");
-    $("chTitle").textContent = t("chTitle"); $("chText").textContent = t("chText"); $("chWa").textContent = t("chWa");
-    $("chWa").href = "https://wa.me/972587613153?text=" + encodeURIComponent(t("chWaText"));
+    $("chTitle").textContent = t("chTitle"); $("chText").textContent = t("chText"); $("helpWa").textContent = t("chWa");
     show("changeBox", !token);
     $("pickTitle").textContent = state.mode === "move" ? t("pickMove") : t("pick");
     $("tzNote").textContent = AWAY ? t("tzAway") : t("tzIL");
