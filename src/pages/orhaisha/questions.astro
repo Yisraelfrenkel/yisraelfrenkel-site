@@ -1,0 +1,89 @@
+---
+// The course's own questions page: /orhaisha/questions
+// Questions that women in The Love You're Meant to Build (Yerushalayim, America, and the online course)
+// asked about what was taught in class, with Rav Frenkel's answers. No names, ever.
+// Ask form = the general Tally form 0Vx0Qj (same one as /questions/; answers come to the same Sheet).
+// To add an answer: put a new object at the TOP of the list below (newest first).
+// `paras` is the answer, one string per paragraph; <em> and <strong> are allowed.
+const answers = [
+  {
+    tag: 'Class 2 · Becoming one',
+    q: 'If my husband does so much for me, where is Hashem? Does my husband, chas v\u2019shalom, take Hashem\u2019s place?',
+    paras: [
+      'This is a very deep idea. I\u2019ll explain it through a question someone once asked the Brisker Rav. We know there is nothing in the world that doesn\u2019t have its place in kedusha. So they asked him: kefirah, not believing in Hashem. Where does that have a place in kedusha?',
+      'He answered without missing a beat. When someone comes to you in trouble and needs something, don\u2019t tell him \u201cb\u2019ezras Hashem, Hashem will help you.\u201d Act as if there is no Hashem, and the only one in the world who can help him is you: \u201cYou need something? I\u2019ll take care of you.\u201d',
+      'What this teaches is that Hashem made us partners in creating the world. Hashem is chesed, and how did the world come to know Hashem\u2019s chesed? Through Avraham Avinu. The way he took care of his guests meant that being in his presence was the experience of being in the presence of Hashem. Because we are created <em>b\u2019tzelem Elokim</em>, we carry all of Hashem\u2019s middos.',
+      'So when you experience your husband\u2019s love, you are not experiencing something separate from Hashem. <strong>You are experiencing Hashem, through your husband.</strong> How do you get safety? You daven to Hashem: make me safe. And how does He make you safe? He gives you a husband, someone of flesh and blood who protects you and provides for you.',
+      'Of course, Hashem is the source of everything. That\u2019s why a person must never have gaavah. The Torah warns that when a person becomes wealthy, his heart may grow proud, and he may forget Hashem and say \u201cmy strength and the might of my hand made me this wealth.\u201d And the Torah answers: remember Hashem, \u201cfor He is the one who gives you the strength to make wealth\u201d (Devarim 8:17\u201318). As the Ran explains in his Derashos, the Torah doesn\u2019t say Hashem made the wealth. Hashem gave the strength, and the person made the wealth. Hashem meant for us to be partners in creation, and He gives us all the energy to do it.',
+      'So when your husband loves you, you experience both his love and Hashem\u2019s love. Hashem gives your husband the energy to love you, but in the end it is your husband\u2019s choice. Hashem gave you a beautiful husband, and your husband is the one who chooses to do it. So you grow closer to your husband and closer to Hashem, both at once.',
+      'This also teaches something about bitachon. Some people think trusting Hashem makes a person passive: \u201cEnemies are coming to kill me, but I trust Hashem, so I\u2019ll do nothing.\u201d But you see again and again in the Torah that a person who trusts Hashem becomes <em>more</em> active. Yaakov Avinu davened to Hashem, and he also got ready for war with Esav. Yitzchak Avinu, the only one of the Avos who worked the land, planted and reaped a hundredfold, but he had to plant.',
+      'Bitachon means that when you do what is in your portion, Hashem shows up through it and you have bracha, because you are His representative and He loves you. Whatever you do, He will bless, but you have to do your part. Hashem\u2019s presence never cancels what a person does. It gives it the power to succeed.',
+    ],
+  },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Questions women in The Love You're Meant to Build asked about what was taught in class, answered by Rav Yisrael Frenkel.">
+  <title>Questions from the Course · The Love You're Meant to Build · Rav Yisrael Frenkel</title>
+  <meta property="og:title" content="Questions from the Course · The Love You're Meant to Build">
+  <meta property="og:description" content="Questions women in the course asked about what was taught in class, answered by Rav Yisrael Frenkel.">
+  <meta property="og:image" content="https://yisraelfrenkel.com/orhaisha/assets/ketubah-floral.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/orhaisha/styles.css">
+  <link rel="stylesheet" href="/orhaisha/circle.css">
+  <style>
+    :root{--serif:"Cormorant Garamond",Georgia,serif}
+    .qhero{padding:72px 0 56px!important;background:linear-gradient(180deg,var(--wash),var(--bg))}
+    .qhero h1{font-size:clamp(46px,6vw,76px);line-height:1;margin:0 0 18px;max-width:19ch}
+    .qhero h1 em{color:#b8791a}
+    .qhero .lead{max-width:60ch}
+    .qa-list{padding:40px 0 90px!important}
+    .qa{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:44px 0 20px}
+    .qa .tag{font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--coral2);margin:0 0 12px}
+    .qa h2{font-size:clamp(30px,3.4vw,40px);line-height:1.15;margin:0 0 24px}
+    .qa p{font-size:18px;line-height:1.75;margin:0 0 18px}
+    .qa strong{font-weight:600}
+    .qa .by{font:italic 22px var(--serif);color:var(--muted);margin-top:26px}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sitebar"><div class="wrap"><a href="/">← YisraelFrenkel.com</a><span><a href="/about">About Yisrael</a><a class="sb-more" href="/orhaisha">The course</a></span></div></div>
+<header class="site-header"><div class="wrap nav">
+  <a class="wordmark" href="https://yisraelfrenkel.com" aria-label="Yisrael Frenkel home"><img src="/orhaisha/assets/yisrael-frenkel-wordmark.png" alt="Yisrael Frenkel"></a>
+  <nav class="desktop-nav" aria-label="Main navigation"><a href="#answers">Answers</a><a href="#ask">Ask a question</a></nav>
+  <a class="btn small nav-cta" href="#ask">Ask</a>
+</div></header>
+
+<main id="main">
+<section class="qhero"><div class="wrap">
+  <p class="kicker">The Love You're Meant to Build · Questions from the course</p>
+  <h1>What women in the course <em>have asked.</em></h1>
+  <p class="lead">These are questions women asked about what we learn in class, with my answers. No names are ever posted. If something from a class is still sitting with you, ask it below. Very often others are wondering the same thing, and your question helps them too.</p>
+  <div class="actions"><a class="btn" href="#ask">Ask a question</a><a class="btn ghost" href="#answers">Read the answers</a></div>
+</div></section>
+
+<section class="qa-list" id="answers"><div class="wrap">
+  {answers.map((a) => (
+    <article class="qa">
+      <p class="tag">{a.tag}</p>
+      <h2>{a.q}</h2>
+      {a.paras.map((p) => <p set:html={p} />)}
+      <p class="by">— Rav Yisrael Frenkel</p>
+    </article>
+  ))}
+</div></section>
+
+<section class="ask" id="ask"><div class="wrap ask-grid"><div><p class="kicker gold">Your question</p><h2>Ask anything.</h2><p>Ask in your own words, about anything we learned in class or anything it brought up for you. You don't give your name. I answer every question myself, and the answer is posted on this page for everyone to learn from.</p><p>If you would rather be answered privately, leave your email in the form. It is never posted.</p><a class="text-link" href="https://tally.so/r/0Vx0Qj">Open the form in a new window →</a></div><div class="form-card"><iframe data-tally-src="https://tally.so/embed/0Vx0Qj?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="640" frameborder="0" marginheight="0" marginwidth="0" title="Ask a question"></iframe></div></div></section>
+</main>
+
+<footer><div class="wrap footer-grid"><div><img src="/orhaisha/assets/yisrael-frenkel-wordmark.png" alt="Yisrael Frenkel"><p>© 2026 Yisrael Frenkel<br>The Love You're Meant to Build</p></div><nav><a href="https://yisraelfrenkel.com">YisraelFrenkel.com</a><a href="https://yisraelfrenkel.com/about">About</a><a href="mailto:Yisrael@YisraelFrenkel.com">Email</a><a href="tel:+972587613153">+972-58-761-3153</a></nav><p class="credit">Rav Yisrael Frenkel · Yerushalayim</p></div></footer>
+<script async src="https://tally.so/widgets/embed.js"></script>
+<script is:inline src="/orhaisha/script.js"></script>
+</body></html>
