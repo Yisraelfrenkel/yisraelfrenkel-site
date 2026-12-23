@@ -48,6 +48,12 @@
     html[lang="he"] h2 { font-weight: 500; }
     .note { color: var(--ink3); font-size: 15px; margin: 0 0 16px; }
 
+    /* already booked? (public page) */
+    .change { border: 1px solid var(--line2); border-radius: 20px; padding: 18px 20px 20px; background: rgba(188,194,230,.05); }
+    .change h2 { font-size: 22px; }
+    .change .note { color: var(--ink2); margin: 0 0 14px; max-width: 36em; }
+    a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+
     /* your sessions */
     .sess { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 16px 0; border-top: 1px solid var(--line); }
     .sess:last-child { border-bottom: 1px solid var(--line); }
@@ -156,8 +162,14 @@
     </div>
   </header>
   <main class="wrap">
+    <section id="changeBox" class="change" hidden>
+      <h2 id="chTitle"></h2>
+      <p class="note" id="chText"></p>
+      <a class="btn" id="chWa" href="https://wa.me/972587613153" target="_blank" rel="noopener"></a>
+    </section>
     <section id="mine" hidden>
       <h2 id="mineTitle"></h2>
+      <p class="note" id="mineNote"></p>
       <div id="mineList"></div>
     </section>
     <section id="pick">
@@ -201,7 +213,10 @@
     en: { title: "Book a session", titleC: "{n}, pick a time", lead: "Choose a day and an hour, on Zoom or in person.",
       leadC: "Choose a day and an hour. You can also move or cancel a session up to 24 hours before it starts.",
       mine: "Your next sessions", pick: "Available times", pickMove: "Pick the new time", tzIL: "Israel time, with US Eastern time in brackets.", etName: "Eastern", tzAway: "Times are shown in your own time zone, with Israel time in brackets.", ilName: "Israel", yours: "your time",
-      loading: "Looking at the calendar", none: "No free times in the coming weeks. Please message me.", move: "Move", cancel: "Cancel", tooLate: "Less than 24 hours away: please message me to change it.",
+      loading: "Looking at the calendar", none: "No free times in the coming weeks. Please message me.", move: "Change the time", cancel: "Cancel",
+      mineNote: "Need a different time? Press “Change the time” and pick a new one (up to 24 hours before).",
+      chTitle: "Already booked? Need to change it?", chWa: "Message me on WhatsApp", chWaText: "Hi, I need to change my appointment.",
+      chText: "Please don’t book a second time. Open the personal link in your confirmation message: it has a “Change the time” button. Can’t find it? Message me and I’ll change it for you.", tooLate: "Less than 24 hours away: please message me to change it.",
       bookIt: "Book it", request: "Request this time", moveIt: "Move it here", back: "Back", name: "Your name", phone: "WhatsApp number (with country code)", email: "Email (optional)", note: "Anything you'd like me to know (optional)",
       okBook: "Booked! A confirmation with all the details is on its way to you.", okNew: "Thank you! The time is held for you. I'll be in touch on WhatsApp to confirm.", okMove: "Done, the session is moved. A confirmation is on its way.", okCancel: "The session is cancelled.",
       cancelQ: "Cancel the session on {w}?", taken: "Someone just took that time. Please pick another.", tooLateErr: "That session is less than 24 hours away now. Please message me.", unknown: "This link doesn't work any more. Please message me for a new one.",
@@ -210,7 +225,10 @@
     he: { title: "קביעת פגישה", titleC: "{n}, בחר/י זמן", lead: "בחרו יום ושעה, בזום או פנים אל פנים.",
       leadC: "בחר/י יום ושעה. אפשר גם להזיז או לבטל פגישה עד 24 שעות לפני שהיא מתחילה.",
       mine: "הפגישות הבאות שלך", pick: "זמנים פנויים", pickMove: "בחר/י את הזמן החדש", tzIL: "שעון ישראל, ובסוגריים שעון החוף המזרחי בארה״ב.", etName: "ניו יורק", tzAway: "השעות מוצגות לפי השעון המקומי שלך, ובסוגריים שעון ישראל.", ilName: "ישראל", yours: "לפי השעון שלך",
-      loading: "בודק ביומן", none: "אין זמנים פנויים בשבועות הקרובים. אשמח שתכתבו לי.", move: "להזיז", cancel: "לבטל", tooLate: "פחות מ-24 שעות: כדי לשנות, כתבו לי.",
+      loading: "בודק ביומן", none: "אין זמנים פנויים בשבועות הקרובים. אשמח שתכתבו לי.", move: "לשנות את הזמן", cancel: "לבטל",
+      mineNote: "צריכים זמן אחר? לחצו \"לשנות את הזמן\" ובחרו זמן חדש (עד 24 שעות לפני).",
+      chTitle: "כבר קבעתם? צריכים לשנות?", chWa: "לכתוב לי בוואטסאפ", chWaText: "שלום, אני צריך/ה לשנות את הפגישה שלי.",
+      chText: "אין צורך לקבוע פעם נוספת. פתחו את הקישור האישי שבהודעת האישור: יש בו כפתור \"לשנות את הזמן\". לא מוצאים אותו? כתבו לי ואשנה עבורכם.", tooLate: "פחות מ-24 שעות: כדי לשנות, כתבו לי.",
       bookIt: "לקבוע", request: "לבקש את הזמן הזה", moveIt: "להזיז לכאן", back: "חזרה", name: "שם", phone: "מספר וואטסאפ", email: "אימייל (לא חובה)", note: "משהו שחשוב לך שאדע (לא חובה)",
       okBook: "נקבע! אישור עם כל הפרטים בדרך אליך.", okNew: "תודה! הזמן שמור עבורך. אחזור אליך בוואטסאפ לאישור.", okMove: "הפגישה הוזזה. אישור בדרך אליך.", okCancel: "הפגישה בוטלה.",
       cancelQ: "לבטל את הפגישה ב{w}?", taken: "מישהו בדיוק תפס את הזמן הזה. בחרו זמן אחר.", tooLateErr: "הפגישה בעוד פחות מ-24 שעות. כתבו לי.", unknown: "הקישור הזה כבר לא פעיל. כתבו לי ואשלח חדש.",
@@ -246,7 +264,10 @@
     var c = state.data && state.data.client;
     $("title").textContent = c ? t("titleC", { n: c.greeting }) : t("title");
     $("lead").textContent = c ? t("leadC") : t("lead");
-    $("mineTitle").textContent = t("mine");
+    $("mineTitle").textContent = t("mine"); $("mineNote").textContent = t("mineNote");
+    $("chTitle").textContent = t("chTitle"); $("chText").textContent = t("chText"); $("chWa").textContent = t("chWa");
+    $("chWa").href = "https://wa.me/972587613153?text=" + encodeURIComponent(t("chWaText"));
+    show("changeBox", !token);
     $("pickTitle").textContent = state.mode === "move" ? t("pickMove") : t("pick");
     $("tzNote").textContent = AWAY ? t("tzAway") : t("tzIL");
     $("lName").textContent = t("name"); $("lPhone").textContent = t("phone"); $("lEmail").textContent = t("email"); $("lNote").textContent = t("note");
@@ -289,7 +310,7 @@
       w.firstChild.textContent = whenLong(x.utc); w.lastChild.textContent = howText(x.mode) + " · " + x.minutes + " " + t("min");
       var btns = document.createElement("div"); btns.className = "row-btns";
       if (x.can_change) {
-        var mv = document.createElement("button"); mv.className = "btn ghost"; mv.type = "button"; mv.textContent = t("move");
+        var mv = document.createElement("button"); mv.className = "btn"; mv.type = "button"; mv.textContent = t("move");
         mv.onclick = function () { state.mode = "move"; state.moving = x; show("done", false); load(x.appointment_id); window.scrollTo({ top: 0, behavior: "smooth" }); };
         var cn = document.createElement("button"); cn.className = "btn ghost"; cn.type = "button"; cn.textContent = t("cancel");
         cn.onclick = function () { if (confirm(t("cancelQ", { w: whenLong(x.utc) }))) send({ action: "cancel", appointment_id: x.appointment_id }, t("okCancel")); };
