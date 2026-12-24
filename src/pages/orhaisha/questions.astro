@@ -1,224 +1,26 @@
 ---
-// The course's own questions page: /orhaisha/questions
-// Questions that women in The Love You're Meant to Build (Yerushalayim, America, and the online course)
-// asked about what was taught in class, with Rav Frenkel's answers. No names, ever.
-// Ask form = the general Tally form 0Vx0Qj (same one as /questions/; answers come to the same Sheet).
-// To add an answer: put a new object at the TOP of the list below (newest first).
-// `paras` is the answer, one string per paragraph; <em> and <strong> are allowed.
-const answers = [
-  {
-    tag: 'Class 2 · Becoming one',
-    q: 'If my husband does so much for me, where is Hashem? Does my husband, chas v\u2019shalom, take Hashem\u2019s place?',
-    paras: [
-      'This is a very deep idea. I\u2019ll explain it through a question someone once asked the Brisker Rav. We know there is nothing in the world that doesn\u2019t have its place in kedusha. So they asked him: kefirah, not believing in Hashem. Where does that have a place in kedusha?',
-      'He answered without missing a beat. When someone comes to you in trouble and needs something, don\u2019t tell him \u201cb\u2019ezras Hashem, Hashem will help you.\u201d Act as if there is no Hashem, and the only one in the world who can help him is you: \u201cYou need something? I\u2019ll take care of you.\u201d',
-      'What this teaches is that Hashem made us partners in creating the world. Hashem is chesed, and how did the world come to know Hashem\u2019s chesed? Through Avraham Avinu. The way he took care of his guests meant that being in his presence was the experience of being in the presence of Hashem. Because we are created <em>b\u2019tzelem Elokim</em>, we carry all of Hashem\u2019s middos.',
-      'So when you experience your husband\u2019s love, you are not experiencing something separate from Hashem. <strong>You are experiencing Hashem, through your husband.</strong> How do you get safety? You daven to Hashem: make me safe. And how does He make you safe? He gives you a husband, someone of flesh and blood who protects you and provides for you.',
-      'Of course, Hashem is the source of everything. That\u2019s why a person must never have gaavah. The Torah warns that when a person becomes wealthy, his heart may grow proud, and he may forget Hashem and say \u201cmy strength and the might of my hand made me this wealth.\u201d And the Torah answers: remember Hashem, \u201cfor He is the one who gives you the strength to make wealth\u201d (Devarim 8:17\u201318). As the Ran explains in his Derashos, the Torah doesn\u2019t say Hashem made the wealth. Hashem gave the strength, and the person made the wealth. Hashem meant for us to be partners in creation, and He gives us all the energy to do it.',
-      'So when your husband loves you, you experience both his love and Hashem\u2019s love. Hashem gives your husband the energy to love you, but in the end it is your husband\u2019s choice. Hashem gave you a beautiful husband, and your husband is the one who chooses to do it. So you grow closer to your husband and closer to Hashem, both at once.',
-      'This also teaches something about bitachon. Some people think trusting Hashem makes a person passive: \u201cEnemies are coming to kill me, but I trust Hashem, so I\u2019ll do nothing.\u201d But you see again and again in the Torah that a person who trusts Hashem becomes <em>more</em> active. Yaakov Avinu davened to Hashem, and he also got ready for war with Esav. Yitzchak Avinu, the only one of the Avos who worked the land, planted and reaped a hundredfold, but he had to plant.',
-      'Bitachon means that when you do what is in your portion, Hashem shows up through it and you have bracha, because you are His representative and He loves you. Whatever you do, He will bless, but you have to do your part. Hashem\u2019s presence never cancels what a person does. It gives it the power to succeed.',
-    ],
-  },
-  {
-    tag: "Class 1 · What you deserve",
-    q: "“I’d need to trust that he means it.”",
-    paras: [
-      "You’re right, and that’s healthy. Trust is earned. A man can say beautiful words under the chuppah, but words he just says mean nothing on their own. That’s what dating is for: to find out whether he can actually stand behind the words he’ll say to you under the chuppah. Your feelings are the compass. The question you’re asking all the way through is: does he make me feel safe? Not “does he say the right things”, but does he show up, again and again, so that the trust grows by itself.",
-    ],
-  },
-  {
-    tag: "Class 1 · What you deserve",
-    q: "Why does the Torah say the man cleaves to his wife? Shouldn’t it be the other way around?",
-    paras: [
-      "<em>V’davak b’ishto</em> means they’re both joined: she is connected to him, and he is connected to her. In a healthy marriage a man is deeply attached to his wife. She brings tremendous changes into his life. Without her he can’t receive, and without her he can’t become himself. So there’s no question that he is <em>davak b’ishto</em> completely.",
-      "You felt that something is off when a man acts as if he’s the one who should be taken care of, and you’re right. What you feel naturally is the way the world was created. Much of it comes from a lack of confidence: a man takes on his responsibility when he believes he can succeed at it. Most young men are never taught that loving a wife means providing for her, protecting her and giving to her. When you talk to them about it, they feel it’s true in their heart.",
-    ],
-  },
-  {
-    tag: "Class 1 · What you deserve",
-    q: "Aren’t men taught what the kesubah says?",
-    paras: [
-      "No. Most people have absolutely no idea what it says, and it is completely insane. In order to be allowed to be with a woman, a man has to give her a kesubah. You can’t be married without it. It’s basic common sense: who writes a contract and signs it without reading it? And it’s written in Aramaic, which hardly anyone speaks. That’s one of the reasons I give this course. I teach the kesubah to my chassanim, and I think it should be read to every couple in a language they understand.",
-    ],
-  },
-  {
-    tag: "Class 1 · What you deserve",
-    q: "What if the man I’m dating isn’t from a traditional background?",
-    paras: [
-      "Do with him exactly what we did here. I asked all of you what you would like in a relationship, and the answer just flowed out of you. Ask him the same thing: would you like your wife to take care of you, or would you like to be the one who says “I’ll take care of you, I’ll protect you, you don’t have to worry”? The secret to everything is going inside and listening to yourself. A man who listens to himself arrives at what the Torah says, whatever background he comes from. And then men step up.",
-    ],
-  },
-  {
-    tag: "Class 2 · Becoming one",
-    q: "“It’s almost like a deal.”",
-    paras: [
-      "People think unconditional love should be the defining factor in marriage. The truth is that connection, <em>kirva</em>, is completely conditional, just like with Hashem. Hashem loves all of us, but how close we are depends on what we put into the relationship.",
-      "You can love someone unconditionally and still not be able to stay married, because of how you’re treated. So love is not the topic. The expression of love is the topic. That’s why the Torah allows for marriage and for divorce: you’re choosing this person every day, because the relationship is worth being in. A marriage is meant to be satisfaction, fulfilment, happiness and pleasure. If it isn’t, check the dynamics. Do you feel safe? Is he getting respect? Is he treated like a king, and are you treated like a princess?",
-    ],
-  },
-  {
-    tag: "Class 2 · Becoming one",
-    q: "Is this the puzzle?",
-    paras: [
-      "Yes. The man is built for the woman and the woman for the man, like two pieces of one puzzle. You become one in your <em>retzonos</em>: you want the same thing, only inverted. That is the secret of holy physical intimacy. The physical comes after the middos are in place, after you have a whole life of one <em>ratzon</em> together. Then the physical can come into the world as a full expression of that oneness.",
-    ],
-  },
-  {
-    tag: "Class 2 · Becoming one",
-    q: "“Sometimes you say what you need, and he just ignores it.”",
-    paras: [
-      "There are a few possibilities. One: he isn’t ready for a relationship. A man grows in stages. He starts out focused on himself, and the real shift comes when there’s a woman in front of him and he understands, “I want her, so I need to show up and give.” Real growth happens in dating. But if you put out your needs and he brushes them off, he isn’t ready, and that’s a very good sign he isn’t going to be a good husband.",
-      "Two: ask him why. “This is very important to me. Why don’t you want to give it to me?” Often the answer is “because I don’t think I can succeed.” A man who doesn’t think he can succeed gives up before he starts. Sometimes he’s heard that women are complicated, and that isn’t true. What you need is simple: safety.",
-    ],
-  },
-  {
-    tag: "Class 2 · Becoming one",
-    q: "Men seem scared of a woman with a big personality.",
-    paras: [
-      "There are two ways for a man to get <em>kavod</em>. One is to put someone else beneath him so he feels big. The other is to get respect from his own role and his own strength. A man who gets respect from his role isn’t threatened by a woman in her power. It’s irrelevant to him.",
-      "Women can be prime ministers and run countries. In her relationship with her husband she shows, like Bas Sheva with Dovid HaMelech, that he has a role in her life she looks up to. If you’re strong and also respectful, your strength won’t trouble him. You should never make your power or your gifts smaller because some man needs to put you down. Go find another man: one who knows his value, is proud of you, and wants you to be all you can be.",
-    ],
-  },
-  {
-    tag: "Class 1 · What you deserve",
-    q: "I had a wonderful father. Won’t I expect the same from my husband?",
-    paras: [
-      "Not always. The biggest struggle I see in women is giving up things they know they need, because they think it’s good for the relationship. Even a woman with a wonderful father may not expect the same from her husband if she isn’t in touch with her own needs. These needs aren’t negotiable. They are a definition of love.",
-    ],
-  },
-  {
-    tag: "Class 1 · What you deserve",
-    q: "Interwoven, or enmeshed?",
-    paras: [
-      "Interwoven means that in daily life each of you is involved in meeting the other’s needs. Human beings aren’t meant to be separate beings. Enmeshed means you have no life of your own: no needs, no desires, no passions, only meeting your spouse’s needs. That isn’t healthy. Healthy is when you have your own life, and in the things that matter most to you, he shows up.",
-    ],
-  },
-  {
-    tag: "Class 1 · What you deserve",
-    q: "What does healthy giving look like?",
-    paras: [
-      "Many women give in ways that hurt them: they give where they aren’t being made safe. If you’re not being taken care of and you’re doing the taking care of, you’ll feel used, not loved. In the end you’ll resent all the giving. Healthy giving comes from a woman who is safe. When she’s provided for, protected and cherished, giving pours out of her naturally, and it fills her instead of emptying her.",
-    ],
-  },
-  {
-    tag: "Class 1 · What you deserve",
-    q: "“My mother stepped in for my father, so I don’t feel a lack.”",
-    paras: [
-      "It may be an early stage, so check into it. Hashem created us needing a mother and a father. Somewhere a part of you is still asking why he didn’t show up. The risk is walking into marriage expecting no more from your husband than your father gave.",
-      "Sometimes grown children can tell their parents what they need, and the relationship gets better. Even if not, once you’ve felt the lack and named it, you’re in a powerful place when you choose a husband.",
-    ],
-  },
-  {
-    tag: "Class 1 · What you deserve",
-    q: "How do I know what Hashem wants, and not just my laundry list?",
-    paras: [
-      "These needs aren’t a laundry list like blue eyes or how tall he is. They’re written in our sefarim for generations, and they’re what he hands you under the chuppah. If it’s clear he won’t provide them, Hashem already told you in the Torah what makes a husband.",
-      "The other wants fade when you truly connect. Think of the people you’re close to. Is any of them perfect? Do you care?",
-    ],
-  },
-  {
-    tag: "Class 1 · What you deserve",
-    q: "What qualities make someone my soulmate?",
-    paras: [
-      "First comes the foundation: what is natural between a husband and wife, without which the puzzle pieces don’t fit. Then choosing your person. You don’t go to a rabbi to ask which friend to connect to. You don’t need help with who you’re drawn to. You need help with the foundations, because without them even a man you love won’t give you a happy marriage. With the foundations in place, plus attraction and liking his personality, the rest comes easily.",
-    ],
-  },
-  {
-    tag: "Class 2 · Becoming one",
-    q: "How does he feel about all these expectations, on top of all his Torah?",
-    paras: [
-      "All of these needs are a <em>mashal</em> for our relationship with Hashem. They’re the same things we need from Him as Klal Yisrael: to be provided for, protected, given a home, healed, to have our feelings matter, our tefillos heard, and closeness. They define the relationship. In a marriage the woman stands in the place of Klal Yisrael, and the man steps into the role of providing for his wife the way Hashem provides.",
-      "Every man is created <em>b’tzelem Elokim</em>, and every healthy man needs to become a provider, a giver, a lover and a protector. <em>Ein melech b’lo am</em>, there’s no king without a nation, and a man can’t be all of that until he has someone to give it to. So your needs aren’t a burden on him. They’re the chance to become himself. If he believes he can succeed, he’ll step forward happily.",
-    ],
-  },
-  {
-    tag: "Class 2 · Becoming one",
-    q: "What if he struggles to be there for me emotionally?",
-    paras: [
-      "Every need here is a goal, and anything to do with growth means there will be times he doesn’t meet what you need right now. Many men were never taught how to hold a woman’s feelings. When the Torah first speaks of Adam and Chava’s closeness, it says <em>v’ha’adam yada</em>, he knew her. And the only way to know someone is for them to tell you.",
-      "So tell him what you feel and what you need: “Right now I feel sad and alone because you’re not paying attention. What I need is for you to stop, listen and understand. It will make me feel so safe and so close to you.” How you say it makes all the difference. Said as an attack, “you don’t care about me”, he pulls back. Said from a vulnerable place, with “I know you can do it”, most men step right in. If something deeper is in the way, he has his own work to do. When he’s committed to working on himself and you say it clearly and lovingly, the two of you can get through almost anything.",
-    ],
-  },
-  {
-    tag: "Class 2 · Becoming one",
-    q: "How do I not feel intimidated by a man who does everything for me?",
-    paras: [
-      "Some of the feeling we’ll refine. But if he really shows up in your life, there will be awe, and it shouldn’t go away. Looking at someone with respect and awe is a very good thing. Respect never makes you small.",
-      "Realise this: as much as his showing up changes your life, it’s just as true for him. Even if he seems very powerful, he has the same vulnerability and needs, and how you show up in his life decides how strong he really is. Women have extraordinary power to build. When you understand your strength as a queen, you won’t be intimidated. You’ll be empowered.",
-    ],
-  },
-  {
-    tag: "Class 2 · Becoming one",
-    q: "How do I give, and not become the man in the relationship?",
-    paras: [
-      "First, feel how important it is for you to give: to be a giver, a lover, a builder. Men and women are both created <em>b’tzelem Elokim</em>, as two different expressions of it, masculine and feminine. Hashem pours rain down on the world, and the earth takes that rain and turns it into trees, flowers and food. That’s the feminine expression: taking the love he gives and giving it back, built into something new.",
-      "So ask yourself: what would make me feel I’m living who I am? What gives me purpose? There’s no wrong answer. It’s listening to your own heart, and the clearer you hear it, the happier you’ll be, because you’ll be stepping into who you are.",
-    ],
-  },
-  {
-    tag: "Dating",
-    q: "“The kesubah is just words. How can I feel safe?”",
-    paras: [
-      "I agree 100%: you can’t. That’s exactly why we date. Everything in your future marriage shows up in dating in a small form. When you see him step up, that’s the proof, and it’s also where the relationship starts being built.",
-    ],
-  },
-  {
-    tag: "Dating",
-    q: "Why not just trust Hashem and marry?",
-    paras: [
-      "It doesn’t make sense to play Russian roulette with your life. Feel the difference between two women walking to the chuppah. One thinks, “He has built trust with me for months. I feel safe.” The other thinks, “I don’t really know him, but the shadchan told me to.” Which would you choose?",
-      "Safety isn’t something in your head. It’s felt in your body. Learn to trust yourself. On paper he can be amazing, with credentials and family, “but I don’t feel safe with him.” Do you want to feel that for the rest of your life?",
-    ],
-  },
-  {
-    tag: "Dating",
-    q: "Should we date longer?",
-    paras: [
-      "There’s no rule. If you can see he’ll take care of you and you feel safe inside, it needn’t be long. But real trust usually needs more time together. We have enough divorces: what will it hurt to spend another month, or two, or three? Even after you decide to get engaged, keep building.",
-      "Date in a way that serves you, not a system. If you’re being pushed to close and you don’t feel safe or attracted, ask whose pressure it is. Take as long as you need, until you feel safe, cherished and loved. A strong foundation can be built in a few months.",
-    ],
-  },
-  {
-    tag: "Dating",
-    q: "Is it a red flag, or am I overthinking?",
-    paras: [
-      "The clearer you are on how your needs show up with a man, the faster you can tell. Either he isn’t showing up, or he needs to grow into it, or he’s showing up and it’s fine, even if it isn’t perfect.",
-    ],
-  },
-  {
-    tag: "Dating",
-    q: "What is a red flag?",
-    paras: [
-      "You can’t understand a red flag until you understand the relationship. A red flag means “now I need to check into this.” You do that by talking: bring it up and see what he does with it. That shows you what will happen with every issue in your marriage. A red flag doesn’t mean throw it out. It’s how you go deeper, or how you see that it needs to end. There’s a full lesson on this in Class 5.",
-    ],
-  },
-  {
-    tag: "Dating",
-    q: "Do we need to agree on everything?",
-    paras: [
-      "No. Expecting him to share every hashkafa and every detail of raising children after a short time dating is a little naive. Men and women will always see the world differently, and that’s the beauty of a home and of Klal Yisrael. Yosef and Yehudah were so different, and we need both.",
-      "What matters is whether he can disagree with you and still respect you. How would it feel if every time you had an opinion and he disagreed, he wiped your opinion away? There’s a full lesson on this in Class 4.",
-    ],
-  },
-  {
-    tag: "Dating",
-    q: "I’m not attracted to him at first. Do I look past it?",
-    paras: [
-      "Attraction builds as the relationship grows. But if there’s none at all at a very early stage, you already know this man isn’t your husband. There’s a full lesson on this in Class 5.",
-    ],
-  },
-];
+// The course's questions page: /orhaisha/questions
+// Every question sits under the lesson it belongs to (data: src/data/orhaisha-questions.json, which the
+// course area will read too).
+//   kind "taught"   = the lesson itself answers it: no second answer here, just where in the lesson (at = m:ss).
+//   kind "addendum" = not said in the lesson: "In this lesson we learned X" + the question + the Rav's answer.
+//   kind "coming"   = belongs to a class not recorded yet (cls); the answer stays here until that class is online.
+// No names, ever. Ask form = the general Tally form 0Vx0Qj.
+// When the online course goes live, set LEARN_URL (e.g. '/orhaisha/learn/') and every "Watch" link turns on.
+import data from '../../data/orhaisha-questions.json';
+const LEARN_URL = null;
+const watch = (n, at) => LEARN_URL ? `${LEARN_URL}#lesson-${n}${at ? '-t' + at.replace(':', 'm') + 's' : ''}` : null;
+const lessons = data.lessons.filter((l) => l.items.length);
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Questions women in The Love You're Meant to Build asked about what was taught in class, answered by Rav Yisrael Frenkel.">
+  <meta name="description" content="Questions young women in The Love You're Meant to Build asked, each one placed with the lesson it belongs to, answered by Rav Yisrael Frenkel.">
   <title>Questions from the Course · The Love You're Meant to Build · Rav Yisrael Frenkel</title>
   <meta property="og:title" content="Questions from the Course · The Love You're Meant to Build">
-  <meta property="og:description" content="Questions women in the course asked about what was taught in class, answered by Rav Yisrael Frenkel.">
+  <meta property="og:description" content="Questions young women in the course asked, each one placed with the lesson it belongs to.">
   <meta property="og:image" content="https://yisraelfrenkel.com/orhaisha/assets/ketubah-floral.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -227,25 +29,36 @@ const answers = [
   <link rel="stylesheet" href="/orhaisha/circle.css">
   <style>
     :root{--serif:"Cormorant Garamond",Georgia,serif}
-    .qhero{padding:72px 0 56px!important;background:linear-gradient(180deg,var(--wash),var(--bg))}
+    .qhero{padding:72px 0 48px!important;background:linear-gradient(180deg,var(--wash),var(--bg))}
     .qhero h1{font-size:clamp(46px,6vw,76px);line-height:1;margin:0 0 18px;max-width:19ch}
     .qhero h1 em{color:#b8791a}
-    .qhero .lead{max-width:60ch}
-    .qa-list{padding:40px 0 90px!important}
-    .qa{max-width:760px;margin:0 auto;border-top:1px solid var(--line);padding:44px 0 20px}
-    .qa .tag{font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--coral2);margin:0 0 12px}
-    .qa h2{font-size:clamp(30px,3.4vw,40px);line-height:1.15;margin:0 0 24px}
-    .qa p{font-size:18px;line-height:1.75;margin:0 0 18px}
+    .qhero .lead{max-width:62ch}
+    .lnav{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+    .lnav a{display:inline-block;font:600 14px var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 15px;text-decoration:none}
+    .lnav a span{color:var(--coral2);margin-left:6px}
+    .lnav a:hover{border-color:var(--coral2)}
+    .qa-list{padding:20px 0 90px!important}
+    .lesson{max-width:820px;margin:0 auto;padding:46px 0 10px;border-top:1px solid var(--line);scroll-margin-top:80px}
+    .lhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 24px}
+    .lhead .num{font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--coral2);margin:0 0 6px}
+    .lhead h2{font-size:clamp(32px,3.6vw,44px);line-height:1.1;margin:0}
+    .soon{font:500 14px var(--sans);color:var(--muted)}
+    .taught{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:start;background:var(--wash);border-radius:18px;padding:22px 24px;margin:0 0 16px}
+    .taught .at{grid-row:span 3;font:600 30px/1 var(--serif);color:#8a5a14;font-variant-numeric:lining-nums;min-width:64px;padding-top:4px;margin:0}
+    .taught .at small{display:block;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+    .taught h3{font-size:25px;line-height:1.2;margin:0}
+    .taught p{font-size:16.5px;line-height:1.6;margin:0;color:var(--ink)}
+    .taught a{font:600 14px var(--sans);color:var(--coral2)}
+    .qa{padding:26px 0 18px;scroll-margin-top:80px}
+    .qa + .qa,.taught + .qa{border-top:1px dashed var(--line)}
+    .qa .ctx{font:italic 21px/1.45 var(--serif);color:var(--muted);margin:0 0 6px}
+    .qa .asked{font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--coral2);margin:14px 0 8px}
+    .qa h3{font-size:clamp(27px,3vw,34px);line-height:1.18;margin:0 0 18px}
+    .qa p{font-size:18px;line-height:1.75;margin:0 0 16px}
     .qa strong{font-weight:600}
-    .qindex{max-width:760px;margin:0 auto 34px;background:var(--wash);border-radius:18px;padding:26px 30px}
-    .qindex .tag{font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--coral2);margin:0 0 12px}
-    .qindex ol{margin:0;padding-left:22px;columns:2;column-gap:34px}
-    .qindex li{font-size:15.5px;line-height:1.45;margin:0 0 8px;break-inside:avoid}
-    .qindex a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
-    .qindex a:hover{color:var(--coral2)}
-    .qa{scroll-margin-top:90px}
-    @media(max-width:700px){.qindex ol{columns:1}.qindex{padding:22px 20px}}
-    .qa .by{font:italic 22px var(--serif);color:var(--muted);margin-top:26px}
+    .qa .by{font:italic 21px var(--serif);color:var(--muted);margin-top:18px}
+    .lesson.coming .lhead h2{color:var(--muted)}
+    @media(max-width:600px){.taught{grid-template-columns:1fr}.taught .at{grid-row:auto}}
   </style>
 </head>
 <body>
@@ -253,34 +66,65 @@ const answers = [
 <div class="sitebar"><div class="wrap"><a href="/">← YisraelFrenkel.com</a><span><a href="/about">About Yisrael</a><a class="sb-more" href="/orhaisha">The course</a></span></div></div>
 <header class="site-header"><div class="wrap nav">
   <a class="wordmark" href="https://yisraelfrenkel.com" aria-label="Yisrael Frenkel home"><img src="/orhaisha/assets/yisrael-frenkel-wordmark.png" alt="Yisrael Frenkel"></a>
-  <nav class="desktop-nav" aria-label="Main navigation"><a href="#answers">Answers</a><a href="#ask">Ask a question</a></nav>
+  <nav class="desktop-nav" aria-label="Main navigation"><a href="#answers">By lesson</a><a href="#ask">Ask a question</a></nav>
   <a class="btn small nav-cta" href="#ask">Ask</a>
 </div></header>
 
 <main id="main">
 <section class="qhero"><div class="wrap">
   <p class="kicker">The Love You're Meant to Build · Questions from the course</p>
-  <h1>What women in the course <em>have asked.</em></h1>
-  <p class="lead">These are questions women asked about what we learn in class, with my answers. No names are ever posted. If something from a class is still sitting with you, ask it below. Very often others are wondering the same thing, and your question helps them too.</p>
-  <div class="actions"><a class="btn" href="#ask">Ask a question</a><a class="btn ghost" href="#answers">Read the answers</a></div>
+  <h1>What young women <em>have asked.</em></h1>
+  <p class="lead">Every question here was asked by a young woman learning this course, and each one sits under the lesson it belongs to. When the lesson itself answers it, you'll see exactly where. When it goes beyond the lesson, my answer is written out. No names are ever posted.</p>
+  <ul class="lnav" id="answers">
+    {lessons.map((l) => <li><a href={`#lesson-${l.n}`}>Lesson {l.n}<span>{l.items.length}</span></a></li>)}
+    {data.coming.map((c) => <li><a href={`#class-${c.cls}`}>Class {c.cls}<span>{c.items.length}</span></a></li>)}
+  </ul>
 </div></section>
 
-<section class="qa-list" id="answers"><div class="wrap">
-  <nav class="qindex" aria-label="All questions">
-    <p class="tag">All questions</p>
-    <ol>{answers.map((a, i) => <li><a href={"#q" + (i + 1)} set:html={a.q} /></li>)}</ol>
-  </nav>
-  {answers.map((a, i) => (
-    <article class="qa" id={"q" + (i + 1)}>
-      <p class="tag">{a.tag}</p>
-      <h2 set:html={a.q} />
-      {a.paras.map((p) => <p set:html={p} />)}
-      <p class="by">— Rav Yisrael Frenkel</p>
-    </article>
+<section class="qa-list"><div class="wrap">
+  {lessons.map((l) => (
+    <div class="lesson" id={`lesson-${l.n}`}>
+      <div class="lhead">
+        <div><p class="num">Lesson {l.n}</p><h2 set:html={l.title} /></div>
+        {watch(l.n) ? <a class="btn small" href={watch(l.n)}>Watch Lesson {l.n}</a> : <span class="soon">The online course opens soon</span>}
+      </div>
+      {l.items.map((it) => it.kind === 'taught' ? (
+        <div class="taught">
+          <p class="at">{it.at}<small>in Lesson {l.n}</small></p>
+          <h3 set:html={it.q} />
+          <p>{it.note}</p>
+          {watch(l.n, it.at) && <a href={watch(l.n, it.at)}>Watch from {it.at} →</a>}
+        </div>
+      ) : (
+        <article class="qa">
+          <p class="ctx">{it.context}</p>
+          <p class="asked">A young woman asked</p>
+          <h3 set:html={it.q} />
+          {it.paras.map((p) => <p set:html={p} />)}
+          <p class="by">— Rav Yisrael Frenkel</p>
+        </article>
+      ))}
+    </div>
+  ))}
+  {data.coming.map((c) => (
+    <div class="lesson coming" id={`class-${c.cls}`}>
+      <div class="lhead">
+        <div><p class="num">Class {c.cls} · being recorded</p><h2>{c.title}</h2></div>
+        <span class="soon">Taught in full when Class {c.cls} is online</span>
+      </div>
+      {c.items.map((it) => (
+        <article class="qa">
+          <p class="asked">A young woman asked</p>
+          <h3 set:html={it.q} />
+          {it.paras.map((p) => <p set:html={p} />)}
+          <p class="by">— Rav Yisrael Frenkel</p>
+        </article>
+      ))}
+    </div>
   ))}
 </div></section>
 
-<section class="ask" id="ask"><div class="wrap ask-grid"><div><p class="kicker gold">Your question</p><h2>Ask anything.</h2><p>Ask in your own words, about anything we learned in class or anything it brought up for you. You don't give your name. I answer every question myself, and the answer is posted on this page for everyone to learn from.</p><p>If you would rather be answered privately, leave your email in the form. It is never posted.</p><a class="text-link" href="https://tally.so/r/0Vx0Qj">Open the form in a new window →</a></div><div class="form-card"><iframe data-tally-src="https://tally.so/embed/0Vx0Qj?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="640" frameborder="0" marginheight="0" marginwidth="0" title="Ask a question"></iframe></div></div></section>
+<section class="ask" id="ask"><div class="wrap ask-grid"><div><p class="kicker gold">Your question</p><h2>Ask anything.</h2><p>Ask in your own words, about anything we learned or anything it brought up for you. You don't give your name. I answer every question myself, and the answer is posted here, under the lesson it belongs to, for everyone to learn from.</p><p>If you would rather be answered privately, leave your email in the form. It is never posted.</p><a class="text-link" href="https://tally.so/r/0Vx0Qj">Open the form in a new window →</a></div><div class="form-card"><iframe data-tally-src="https://tally.so/embed/0Vx0Qj?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="640" frameborder="0" marginheight="0" marginwidth="0" title="Ask a question"></iframe></div></div></section>
 </main>
 
 <footer><div class="wrap footer-grid"><div><img src="/orhaisha/assets/yisrael-frenkel-wordmark.png" alt="Yisrael Frenkel"><p>© 2026 Yisrael Frenkel<br>The Love You're Meant to Build</p></div><nav><a href="https://yisraelfrenkel.com">YisraelFrenkel.com</a><a href="https://yisraelfrenkel.com/about">About</a><a href="mailto:Yisrael@YisraelFrenkel.com">Email</a><a href="tel:+972587613153">+972-58-761-3153</a></nav><p class="credit">Rav Yisrael Frenkel · Yerushalayim</p></div></footer>
