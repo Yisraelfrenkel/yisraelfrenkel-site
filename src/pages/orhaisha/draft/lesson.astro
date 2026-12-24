@@ -1,0 +1,175 @@
+---
+// DRAFT (noindex): what one lesson page of the online course looks like. /orhaisha/draft/lesson
+// Three parts: the video and the summary (students only) and the questions (open to everyone, always).
+// The "Preview as" switch at the top is only for the Rav to see both states; the real page decides by sign-in.
+// Questions come from src/data/orhaisha-questions.json, the same list as /orhaisha/questions.
+// The summary below is a sample for Lesson 5, written from the lesson's own words.
+import data from '../../../data/orhaisha-questions.json';
+const N = 5;
+const lesson = data.lessons.find((l) => l.n === N);
+const all = [
+  { n: 1, t: 'Introduction', len: '5:48', access: 'open' },
+  { n: 2, t: '\u201cYou are mine\u201d', len: '9:01', access: 'email' },
+  { n: 3, t: 'Your father', len: '6:08', access: 'email' },
+  { n: 4, t: 'The mirror, and what he needs', len: '8:34', access: 'paid' },
+  { n: 5, t: 'Becoming one', len: '5:04', access: 'paid' },
+  { n: 6, t: 'The kesubah, promise by promise', len: '9:36', access: 'paid' },
+  { n: 7, t: 'How to ask for what you need', len: '8:46', access: 'paid' },
+];
+const summary = {
+  key: 'The goal of marriage is oneness: <em>v\u2019hayu l\u2019basar echad</em>, they will become one flesh.',
+  parts: [
+    ['Why the goal comes first', 'If you don\u2019t know what you\u2019re trying to reach, you can\u2019t build the skills to get there. People say the point of marriage is children, or refining your character, or companionship. All of these are true, but they are parts of something much greater.'],
+    ['\u201cThey will become one flesh\u201d', 'When Hashem created Adam and Chava, the Torah says a man will leave his father and mother, cleave to his wife, and they will become one flesh. That is a strange thing to say. Most of the time they are two bodies. So how are they one?'],
+    ['From your side', 'Before marriage you needed food, clothing and a home, and your father or you yourself provided them. When your husband steps into that role, every time you open the fridge or your closet, you see him. You look at the four walls of your house and see him. When you feel protected, you see him. He becomes interwoven in every basic part of your life, and you are no longer alone.'],
+    ['From his side', 'His essence, being a giver, a lover, a protector and a provider, can only come about through you. You become part of the definition of who he is. He is who he is because you are in his life. The other direction, what a woman gives him and how she steps fully into her own essence, comes later in the course.'],
+    ['Two puzzle pieces', 'This is not a roommate, a close friend or even family. It is a different level of relationship: two pieces that fit perfectly, each wanting what the other has, each becoming a full version of themselves only through the other.'],
+    ['The picture of Hashem and Klal Yisrael', 'Hashem is interwoven in every part of our lives, and we are interwoven with Him. The purest reflection of that in the world is a husband and wife. That is why only a husband and wife can bring the Shechinah, the dwelling of Hashem, into the world.'],
+    ['Pleasure, and pain', 'Hashem wanted to become one with Am Yisrael in order to give them the ultimate pleasure. So when we live that oneness, the natural result is pleasure. And when there is separation, we feel the deepest pain there is.'],
+  ],
+  sit: 'Picture it: you open the fridge, the closet, the door of your home, and in each one you see the man who made it so. How does that feel?',
+};
+const taught = lesson.items.filter((i) => i.kind === 'taught');
+const more = lesson.items.filter((i) => i.kind !== 'taught');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Lesson 5 · Becoming one · The Love You're Meant to Build</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/orhaisha/styles.css">
+  <link rel="stylesheet" href="/orhaisha/course.css">
+  <link rel="stylesheet" href="/orhaisha/lesson.css">
+</head>
+<body class="as-visitor">
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-switch" role="group" aria-label="Preview this page as">
+  <span>Draft · preview as</span>
+  <button type="button" data-as="visitor" class="on">A visitor</button>
+  <button type="button" data-as="student">A student</button>
+</div>
+<div class="sitebar"><div class="wrap"><a href="/">← YisraelFrenkel.com</a><span><a href="/about">About Yisrael</a><a class="sb-more" href="/orhaisha/draft/">The course</a></span></div></div>
+<header class="site-header"><div class="wrap nav">
+  <a class="wordmark" href="https://yisraelfrenkel.com" aria-label="Yisrael Frenkel home"><img src="/orhaisha/assets/yisrael-frenkel-wordmark.png" alt="Yisrael Frenkel"></a>
+  <nav class="desktop-nav" aria-label="Lesson navigation"><a href="#watch">Lesson</a><a href="#summary">Summary</a><a href="#questions">Questions</a></nav>
+  <a class="btn small nav-cta only-visitor" href="/orhaisha/draft/#price">Get the course</a>
+  <span class="nav-cta only-student signed">Signed in</span>
+</div></header>
+
+<main id="main">
+<nav class="lesson-strip" aria-label="All lessons"><div class="wrap">
+  <ol>
+    {all.map((l) => (
+      <li class={l.n === N ? 'here' : ''} data-access={l.access}>
+        <a href={l.n === N ? '#watch' : '#'}><b>{l.n}</b><span set:html={l.t} /><i class="lock" aria-hidden="true"></i></a>
+      </li>
+    ))}
+  </ol>
+</div></nav>
+
+<section class="lesson-top" id="watch"><div class="wrap lt-grid">
+  <div class="lt-video">
+    <div class="player lp" id="lp">
+      <div class="player-poster"><img src="/orhaisha/assets/lesson-5.jpg" alt="Rav Yisrael Frenkel teaching Lesson 5"><div class="player-shade"></div>
+        <button class="play only-student" type="button" aria-label="Play the lesson"></button>
+        <p class="player-msg-s only-student" id="seekmsg" hidden></p>
+        <div class="gate only-visitor">
+          <i class="lock big" aria-hidden="true"></i>
+          <p class="gate-t">This lesson is part of the full course</p>
+          <p class="gate-s">All seven lessons so far, every summary, and every class as it is added.</p>
+          <a class="btn" href="/orhaisha/draft/#price">Get the full course · $180</a>
+          <a class="gate-in" href="#">Already have it? Sign in</a>
+        </div>
+      </div>
+    </div>
+    <div class="lt-meta">
+      <p class="num">Class 2 · Lesson {N} of 7 · {all[N - 1].len}</p>
+      <h1>Becoming one</h1>
+      <p class="lt-sub">Why the Torah calls a husband and wife one flesh, and what that oneness looks like in the details of a life.</p>
+    </div>
+  </div>
+
+  <aside class="lt-summary" id="summary" aria-label="Lesson summary">
+    <p class="num">Lesson summary</p>
+    <p class="key" set:html={summary.key} />
+    <ol class="sum-toc">
+      {summary.parts.map(([h]) => <li>{h}</li>)}
+    </ol>
+    <div class="sum-lock only-visitor">
+      <i class="lock" aria-hidden="true"></i>
+      <p>Students read the full summary after each lesson, to go back over it whenever they want.</p>
+    </div>
+    <button class="btn only-student" type="button" id="open-reader">Read the summary</button>
+    <p class="sum-note only-student">Opens here, on the page. It isn't a download.</p>
+  </aside>
+</div></section>
+
+<section class="lesson-qs" id="questions"><div class="wrap">
+  <div class="lq-head">
+    <div>
+      <p class="num">Open to everyone</p>
+      <h2>What young women asked about this lesson</h2>
+    </div>
+    <a class="text-link" href="#ask">Ask your own question →</a>
+  </div>
+
+  {taught.map((it) => (
+    <div class="taught-row">
+      <button class="at-btn" type="button" data-at={it.at}><b>{it.at}</b><small>in lesson</small></button>
+      <div><h3 set:html={it.q} /><p>{it.note}</p></div>
+    </div>
+  ))}
+
+  <div class="qacc">
+    {more.map((it, i) => (
+      <details class="qd" open={i === 0}>
+        <summary><span class="ctx">{it.context}</span><span class="q" set:html={it.q} /></summary>
+        <div class="ans">
+          {it.paras.map((p) => <p set:html={p} />)}
+          <p class="by">— Rav Yisrael Frenkel</p>
+        </div>
+      </details>
+    ))}
+  </div>
+
+  <div class="lq-foot" id="ask">
+    <p>Something from this lesson still sitting with you? Ask it in your own words. No names are ever posted, and the answer goes up here, under this lesson.</p>
+    <a class="btn ghost" href="/orhaisha/questions/#ask">Ask a question</a>
+    <a class="text-link" href="/orhaisha/questions/">All questions, by lesson →</a>
+  </div>
+</div></section>
+
+<nav class="lesson-next"><div class="wrap ln-grid">
+  <a href="#"><small>← Lesson 4</small><b>The mirror, and what he needs</b></a>
+  <a href="#" class="next"><small>Lesson 6 →</small><b>The kesubah, promise by promise</b></a>
+</div></nav>
+</main>
+
+<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="reader-title">
+  <div class="reader-bar"><div class="reader-progress" id="reader-progress"></div></div>
+  <div class="reader-top">
+    <p>Lesson {N} · Becoming one</p>
+    <button type="button" class="reader-close" id="close-reader" aria-label="Close the summary">Close ✕</button>
+  </div>
+  <div class="reader-body" id="reader-body">
+    <article class="reader-page">
+      <p class="num">Lesson summary</p>
+      <h2 id="reader-title">Becoming one</h2>
+      <p class="reader-key" set:html={summary.key} />
+      {summary.parts.map(([h, t], i) => (
+        <section><h3><span>{i + 1}</span>{h}</h3><p>{t}</p></section>
+      ))}
+      <div class="reader-sit"><p class="num">To sit with</p><p>{summary.sit}</p></div>
+      <p class="reader-foot">From The Love You're Meant to Build · for students of the course</p>
+    </article>
+  </div>
+</div>
+
+<footer><div class="wrap footer-grid"><div><img src="/orhaisha/assets/yisrael-frenkel-wordmark.png" alt="Yisrael Frenkel"><p>© 2026 Yisrael Frenkel<br>The Love You're Meant to Build</p></div><nav><a href="https://yisraelfrenkel.com">YisraelFrenkel.com</a><a href="https://yisraelfrenkel.com/about">About</a><a href="mailto:Yisrael@YisraelFrenkel.com">Email</a><a href="tel:+972587613153">+972-58-761-3153</a></nav><p class="credit">Rav Yisrael Frenkel · Yerushalayim</p></div></footer>
+<script is:inline src="/orhaisha/lesson.js"></script>
+</body></html>
