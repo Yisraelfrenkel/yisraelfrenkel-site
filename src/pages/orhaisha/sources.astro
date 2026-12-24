@@ -1,96 +1,38 @@
 ---
 // The course's sources page: /orhaisha/sources
-// The main Torah sources The Love You're Meant to Build draws on, grouped by topic.
-// ONLY sources that were checked against the actual text go here (the ✓ items in the vault note
-// "Classes 1-6 - source list"). Never add a source nobody has seen.
-const groups = [
-  {
-    title: 'Marriage as a picture of Hashem and Klal Yisrael',
-    items: [
-      ['Yoma 54a', 'The Keruvim in the Beis HaMikdash, clinging to one another like the love of husband and wife.'],
-      ['Mishnah Yadayim 3:5', 'Shir HaShirim, the love song of Hashem and Klal Yisrael, is holy of holies.'],
-      ['Sotah 17a', 'When a husband and wife merit it, the Shechinah rests between them.'],
-      ['Shir HaShirim Rabbah 3:11', 'Hashem calls Klal Yisrael \u201cmy daughter\u201d, \u201cmy sister\u201d and \u201cmy mother\u201d.'],
-      ['Bereishis 2:18, 2:24', '\u201cIt is not good for man to be alone\u201d, and \u201cthey shall become one flesh\u201d.'],
-      ['Mesillas Yesharim, ch. 1', 'A person was created to take pleasure in closeness to Hashem.'],
-      ['Sotah 2a \u00b7 Bereishis Rabbah 68:4', 'Hashem makes every match, and it is as hard as splitting the sea.'],
-    ],
-  },
-  {
-    title: 'What a husband promises: the kesubah',
-    items: [
-      ['Shemos 21:10', 'Food, clothing and intimacy: the Torah\u2019s own three.'],
-      ['Mishnah Kesubos 4:8\u20139 \u00b7 Rambam, Hilchos Ishus 12:2', 'The ten obligations of a husband, including healing her when she is sick and ransoming her if she is captured.'],
-      ['Rambam, Hilchos Ishus 13:3', 'He provides her with a home.'],
-      ['Rambam, Hilchos Yibum 4:33', 'The kesubah\u2019s own words: \u201cI will work for you, honor you, feed you and provide for you.\u201d'],
-      ['Kiddushin 2b', '\u201cHarei at mekudeshes li\u201d: forbidden to the whole world, like something holy.'],
-      ['Mishnah Kesubos 4:5', 'A bride moves from her father\u2019s care to her husband\u2019s.'],
-      ['Zohar I 48b', 'Her father and mother prepare her, and once she is joined to her husband, he provides for her.'],
-      ['Megillah 13a', 'Mordechai took Esther \u201cl\u2019bas\u201d, as a daughter, meaning as a home.'],
-    ],
-  },
-  {
-    title: 'How a husband treats his wife',
-    items: [
-      ['Rambam, Hilchos Ishus 15:19', 'He honors her more than himself, speaks to her gently, and is never angry or frightening with her.'],
-      ['Rambam, Hilchos Ishus 15:17 \u00b7 Eruvin 100b', 'Closeness only with her wanting it, through talking and through joy.'],
-      ['Shulchan Aruch, Orach Chaim 240:1', 'The halachos of intimacy, including being close to her when he sees that she wants him.'],
-      ['Berachos 62a', 'Intimacy is Torah, and it must be learned.'],
-      ['Shabbos 118b', '\u201cI never called my wife \u2018my wife\u2019, only \u2018my home\u2019.\u201d'],
-      ['Devarim 17:20', 'Even a king may not think himself above his brothers.'],
-    ],
-  },
-  {
-    title: 'Desire, the body and holiness',
-    items: [
-      ['Bereishis 4:1', 'Intimacy is called \u201cknowing\u201d: v\u2019ha\u2019adam yada.'],
-      ['Ramban on Bereishis 2:9', 'The \u201cda\u2019as\u201d of the Tree of Knowledge means desire.'],
-      ['Bereishis Rabbah 20:12', 'In Rabbi Meir\u2019s Torah, kosnos or: garments of light.'],
-      ['Pirkei deRabbi Eliezer 14', 'Before the sin, the body was covered like a fingernail.'],
-      ['Avos deRabbi Nasan 2 \u00b7 Sanhedrin 38b', 'Adam was created circumcised.'],
-      ['Avodah Zarah 27a', 'A woman is considered as one already circumcised.'],
-      ['Berachos 61a', 'Hashem braided Chava\u2019s hair and brought her to Adam.'],
-      ['Sukkah 52b', 'Desire: feed it and it grows hungry, hold back and it is satisfied.'],
-      ['Kiddushin 39b', 'Holding back from a sin earns reward like doing a mitzvah.'],
-    ],
-  },
-  {
-    title: 'Speaking up, and disagreeing with love',
-    items: [
-      ['Bereishis 16:5 \u00b7 Bava Kamma 93a', 'Sarah and Hagar, and the danger of handing another person over to Heaven\u2019s judgment.'],
-      ['Ramban on Bereishis 16:6', 'What came from Sarah\u2019s treatment of Hagar.'],
-      ['Bereishis 21:12', '\u201cWhatever Sarah tells you, listen to her voice.\u201d'],
-      ['Melachim I 1:15\u201318', 'Bas Sheva bows to Dovid HaMelech, and then speaks to him plainly.'],
-      ['Eruvin 13b', '\u201cThese and these are the words of the living G-d\u201d, and why the halacha follows Beis Hillel: they were humble.'],
-      ['Yerushalmi Sanhedrin 4:2', 'Forty-nine ways to say tamei and forty-nine ways to say tahor.'],
-      ['Kiddushin 30b', 'Learning partners argue in Torah, and don\u2019t leave until they love each other.'],
-      ['Bava Metzia 84a', 'Rabbi Yochanan grieving for Reish Lakish, who answered him with twenty-four objections.'],
-      ['Mishlei 3:17', '\u201cHer ways are ways of pleasantness.\u201d'],
-    ],
-  },
-  {
-    title: 'Dating and choosing',
-    items: [
-      ['Kiddushin 41a', 'Don\u2019t marry someone you haven\u2019t seen, because of \u201clove your fellow as yourself\u201d.'],
-      ['Vayikra 19:18', '\u201cLove your fellow as yourself\u201d as the foundation of a marriage.'],
-      ['Kesubos 8a', '\u201cSameach tesamach re\u2019im ha\u2019ahuvim\u201d: the blessing of loving companions.'],
-      ['Rema, Yoreh De\u2019ah 240:25', 'A son need not listen to a father who objects to the wife he has chosen.'],
-      ['Sanhedrin 107a \u00b7 Mesillas Yesharim, ch. 1', 'Don\u2019t bring yourself into a test.'],
-      ['Sanhedrin 104a', 'The merits of children reach their parents.'],
-    ],
-  },
+// Where The Love You're Meant to Build draws from: the works themselves, not citations tied to single ideas or
+// questions (the Rav's wish, 2026-12-24). The exact, checked references stay in the vault note
+// "Classes 1-6 - source list". Only list works the classes really draw on.
+// The books section says "similar concepts are found in these books". Never "the course drew from them".
+const works = [
+  { he: 'תורה', name: 'The Chumash, with Rashi', text: 'The creation of Adam and Chava and \u201cthey will become one flesh\u201d, the marriages of the Avos and Imahos, and the Torah\u2019s own promise to a wife: food, clothing and intimacy.' },
+  { he: 'תנ״ך', name: 'Nevi\u2019im and Kesuvim', text: 'Shir HaShirim, the love song of Hashem and Klal Yisrael, and the people of Tanach: Bas Sheva before Dovid HaMelech, the wisdom of Mishlei.' },
+  { he: 'משנה ותלמוד', name: 'The Mishnah and Gemara', text: 'Above all Kesubos, Kiddushin and Sotah, with Berachos, Shabbos, Eruvin, Yoma, Megillah, Sukkah, Sanhedrin and Bava Metzia: what a husband owes, how he is to treat her, and the Shechinah between them.' },
+  { he: 'מדרש', name: 'The Midrash', text: 'Bereishis Rabbah, Shir HaShirim Rabbah, Pirkei deRabbi Eliezer and Avos deRabbi Nasan: the garments of light, the body before the sin, the matches Hashem makes.' },
+  { he: 'כתובה', name: 'The kesubah itself', text: 'Read in a language you understand, promise by promise, as the words a husband says to his wife under the chuppah.' },
+  { he: 'רמב״ם', name: 'The Rambam, Mishneh Torah', text: 'Hilchos Ishus: the ten obligations of a husband, a home, and how he must honor his wife, speak to her gently, and be close to her only with her wanting it.' },
+  { he: 'שולחן ערוך', name: 'The Shulchan Aruch, with the Rema', text: 'The halachos of intimacy in Orach Chaim, and the halachos of choosing a spouse in Yoreh De\u2019ah.' },
+  { he: 'רמב״ן', name: 'The Ramban on the Torah', text: 'Desire and the Tree of Knowledge, and Sarah and Hagar.' },
+  { he: 'זוהר', name: 'The Zohar', text: 'A daughter in her father and mother\u2019s care, and then in her husband\u2019s.' },
+  { he: 'מסילת ישרים', name: 'Mesillas Yesharim', text: 'Why a person was created: to take pleasure in closeness to Hashem.' },
 ];
-const total = groups.reduce((n, g) => n + g.items.length, 0);
+const books = [
+  { title: 'The Seven Principles for Making Marriage Work', by: 'John Gottman', text: 'The difference between raising a problem and attacking the person, and how contempt and criticism wear a marriage down. In this course: speak to his need, never against who he is, and respect is what gives him strength.' },
+  { title: 'Hold Me Tight', by: 'Sue Johnson', text: 'Love as a bond of safety: knowing the one you love will be there when you reach for him. In this course: safety is the first and deepest need a woman brings to marriage.' },
+  { title: 'Nonviolent Communication', by: 'Marshall Rosenberg', text: 'Saying what you feel and what you need, instead of blaming. In this course: the two most important things you can give anyone are how you feel and what you need.' },
+  { title: 'The Body Keeps the Score', by: 'Bessel van der Kolk', text: 'Safety and danger are felt in the body before the mind can explain them. In this course: being safe with him isn\u2019t something in your head, it\u2019s felt in your body.' },
+  { title: 'Men Are from Mars, Women Are from Venus', by: 'John Gray', text: 'Men and women experience the world differently, and a man thrives on being trusted and appreciated. In this course: different, and one, and appreciation is a man\u2019s fuel.' },
+];
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="The Torah sources The Love You're Meant to Build draws on, from the Chumash and Gemara to the Rambam and Shulchan Aruch.">
+  <meta name="description" content="Where The Love You're Meant to Build comes from: the Chumash, Gemara, Midrash, Rambam, Shulchan Aruch and the sefarim that explain them.">
   <title>Sources · The Love You're Meant to Build · Rav Yisrael Frenkel</title>
   <meta property="og:title" content="Sources · The Love You're Meant to Build">
-  <meta property="og:description" content="The Torah sources the course draws on, so you can look them up yourself.">
+  <meta property="og:description" content="Where the course comes from: the Torah sources it stands on.">
   <meta property="og:image" content="https://yisraelfrenkel.com/orhaisha/assets/ketubah-floral.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,21 +45,28 @@ const total = groups.reduce((n, g) => n + g.items.length, 0);
     .shero h1{font-size:clamp(46px,6vw,76px);line-height:1;margin:0 0 18px;max-width:17ch}
     .shero h1 em{color:#b8791a}
     .shero .lead{max-width:62ch}
-    .counts{display:flex;flex-wrap:wrap;gap:12px 34px;margin:28px 0 0;padding:0;list-style:none}
-    .counts li{font:500 15px var(--sans);color:var(--muted)}
-    .counts b{display:block;font:600 40px/1 var(--serif);color:var(--ink);margin-bottom:4px}
-    .src-list{padding:30px 0 80px!important}
-    .sgroup{max-width:980px;margin:0 auto;padding:40px 0 10px;border-top:1px solid var(--line)}
-    .sgroup h2{font-size:clamp(28px,3.2vw,38px);line-height:1.15;margin:0 0 22px}
-    .sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .src{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-    .src .ref{font:600 21px/1.25 var(--serif);color:#8a5a14;margin:0 0 6px;font-variant-numeric:lining-nums}
-    .counts b{font-variant-numeric:lining-nums}
-    .src p{font-size:16px;line-height:1.6;margin:0}
-    .note{max-width:980px;margin:0 auto;background:var(--wash);border-radius:20px;padding:30px 34px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
-    .note h3{font-size:26px;margin:0 0 10px}
-    .note p{font-size:16.5px;line-height:1.7;margin:0}
-    @media(max-width:760px){.sgrid,.note{grid-template-columns:1fr}.note{padding:24px 22px}}
+    .src-list{padding:40px 0 70px!important}
+    .src-list h2,.books h2{font-size:clamp(32px,3.6vw,44px);line-height:1.1;margin:0 0 10px}
+    .sub{font-size:17px;line-height:1.6;color:var(--muted);margin:0 0 26px;max-width:60ch}
+    .wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1040px}
+    .work{display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+    .work,.book,.ngrid{text-align:left}
+    .work .he{font:600 26px/1.1 "Frank Ruhl Libre","David",serif;color:#8a5a14;text-align:center;direction:rtl;padding-top:2px}
+    .work h3{font-size:24px;line-height:1.2;margin:0 0 6px}
+    .work p{font-size:15.5px;line-height:1.6;margin:0}
+    .books{background:var(--plum);color:var(--cream);padding:76px 0!important}
+    .books h2{color:var(--cream)}
+    .books .sub{color:rgba(255,248,240,.78)}
+    .bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;max-width:1040px}
+    .book{border:1px solid rgba(255,248,240,.18);border-radius:18px;padding:22px 24px;background:rgba(255,248,240,.04)}
+    .book h3{font:italic 600 25px/1.2 var(--serif);color:var(--gold);margin:0 0 4px}
+    .book .by{font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin:0 0 12px}
+    .book p{font-size:15.5px;line-height:1.65;margin:0}
+    .note{padding:60px 0 80px!important}
+    .ngrid{max-width:1040px;display:grid;grid-template-columns:1fr 1fr;gap:28px;background:var(--wash);border-radius:22px;padding:32px 36px}
+    .ngrid h3{font-size:27px;margin:0 0 10px}
+    .ngrid p{font-size:16.5px;line-height:1.7;margin:0}
+    @media(max-width:760px){.wgrid,.ngrid{grid-template-columns:1fr}.work{grid-template-columns:1fr;gap:6px}.work .he{text-align:right}.ngrid{padding:24px 22px}}
   </style>
 </head>
 <body>
@@ -125,7 +74,7 @@ const total = groups.reduce((n, g) => n + g.items.length, 0);
 <div class="sitebar"><div class="wrap"><a href="/">← YisraelFrenkel.com</a><span><a href="/about">About Yisrael</a><a class="sb-more" href="/orhaisha">The course</a></span></div></div>
 <header class="site-header"><div class="wrap nav">
   <a class="wordmark" href="https://yisraelfrenkel.com" aria-label="Yisrael Frenkel home"><img src="/orhaisha/assets/yisrael-frenkel-wordmark.png" alt="Yisrael Frenkel"></a>
-  <nav class="desktop-nav" aria-label="Main navigation"><a href="#sources">Sources</a><a href="/orhaisha/questions/">Questions</a></nav>
+  <nav class="desktop-nav" aria-label="Main navigation"><a href="#sources">The Torah sources</a><a href="#books">Similar ideas</a><a href="/orhaisha/questions/">Questions</a></nav>
   <a class="btn small nav-cta" href="/orhaisha">The course</a>
 </div></header>
 
@@ -133,29 +82,32 @@ const total = groups.reduce((n, g) => n + g.items.length, 0);
 <section class="shero"><div class="wrap">
   <p class="kicker">The Love You're Meant to Build · Sources</p>
   <h1>Where this course <em>comes from.</em></h1>
-  <p class="lead">Everything taught in this course stands on the Torah: the Chumash, the Mishnah and Gemara, the Midrash, the Rambam, the Shulchan Aruch and the sefarim that explain them. These are the main sources the classes draw on, so you can see them and look them up yourself.</p>
-  <ul class="counts">
-    <li><b>{total}</b>sources, each checked against the text</li>
-    <li><b>{groups.length}</b>topics</li>
-    <li><b>6</b>classes</li>
-  </ul>
+  <p class="lead">Everything taught in this course stands on the Torah: the Chumash, the Mishnah and Gemara, the Midrash, the Rambam, the Shulchan Aruch and the sefarim that explain them. Here is where it draws from.</p>
 </div></section>
 
 <section class="src-list" id="sources"><div class="wrap">
-  {groups.map((g) => (
-    <div class="sgroup">
-      <h2>{g.title}</h2>
-      <div class="sgrid">
-        {g.items.map(([ref, text]) => (
-          <div class="src"><p class="ref">{ref}</p><p>{text}</p></div>
-        ))}
-      </div>
-    </div>
-  ))}
-  <div class="note">
-    <div><h3>The explanations</h3><p>When I explain a source in my own way, or bring out something from it that isn't written in so many words, I say so in class. The sources are the foundation. How they come together into a marriage is the teaching.</p></div>
-    <div><h3>Twenty years with couples</h3><p>Some of what I teach comes from more than twenty years of sitting with couples and young people. When something comes from that experience rather than from a sefer, I tell you so.</p></div>
+  <h2>The Torah sources</h2>
+  <p class="sub">The works the six classes draw on, and what the course takes from each.</p>
+  <div class="wgrid">
+    {works.map((w) => (
+      <div class="work"><p class="he" lang="he">{w.he}</p><div><h3>{w.name}</h3><p>{w.text}</p></div></div>
+    ))}
   </div>
+</div></section>
+
+<section class="books" id="books"><div class="wrap">
+  <h2>Similar ideas in the world of psychology</h2>
+  <p class="sub">Similar concepts from this course are found in these books.</p>
+  <div class="bgrid">
+    {books.map((b) => (
+      <div class="book"><h3>{b.title}</h3><p class="by">{b.by}</p><p>{b.text}</p></div>
+    ))}
+  </div>
+</div></section>
+
+<section class="note"><div class="wrap ngrid">
+  <div><h3>The explanations</h3><p>When I explain a source in my own way, or bring out something that isn't written in so many words, I say so in class. The sources are the foundation. How they come together into a marriage is the teaching.</p></div>
+  <div><h3>Twenty years with couples</h3><p>Some of what I teach comes from more than twenty years of sitting with couples and young people. When something comes from that experience rather than from a sefer, I tell you so.</p></div>
 </div></section>
 </main>
 
