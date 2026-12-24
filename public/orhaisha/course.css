@@ -65,7 +65,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.01em}
 
 /* the wall of questions */
 .q-wall{list-style:none;margin:0 auto;padding:0;columns:3;column-gap:18px;max-width:1100px}
-.q-wall li{break-inside:avoid;margin:0 0 18px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:16px;padding:18px 20px;font:italic 500 22px/1.3 var(--serif);color:var(--ink)}
+.q-wall li{break-inside:avoid;margin:0 0 18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;font:italic 500 22px/1.3 var(--serif);color:var(--ink)}
 .q-wall li:nth-child(3n+2){background:var(--wash)}
 .asked-links{display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:26px}
 
